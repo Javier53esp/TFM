@@ -1,2 +1,124 @@
-# TFM
-El proyecto consiste en una aplicación para preparar ofertas para clientes, usando diferentes módulos
+# TFM – Plataforma inteligente para la elaboración de ofertas comerciales
+
+## Contexto del alumno
+
+Tengo 53 años, no tengo estudios previos de programación y este es mi primer proyecto de programación.
+Después de haber cursado el Master, tengo muchas ideas, muuuuchas dudas y aspiro a divertirme construyendo este proyecto y no hacerlo por cumplir.
+Por eso, para cumplir con el requisito de FUNDAE, entrego la propuesta para irlo desarrollando, según vaya teniendo disponibilidad (trabajo full time y dos hijos).
+Si hay algo que no sea correcto en este planteamiento, lo cambio antes de empezar a construir nada.
+Gracias!!
+
+## 1. Descripción general del proyecto
+
+El proyecto consiste en el diseño y desarrollo de una aplicación web que facilite la preparación, el análisis y la evaluación de ofertas comerciales en respuesta a solicitudes de clientes y procesos de licitación, mediante la integración de diferentes módulos funcionales y capacidades de inteligencia artificial.
+
+La aplicación permitirá centralizar la documentación de las licitaciones, gestionar el conocimiento corporativo, consultar el histórico de ofertas y evaluar la viabilidad económica y técnica de nuevas oportunidades comerciales.
+
+Mediante el uso de inteligencia artificial, el sistema será capaz de analizar la documentación disponible, identificar requisitos, detectar posibles riesgos, evaluar el grado de adecuación de las capacidades de la empresa a las necesidades del cliente y proponer mejoras sobre las ofertas elaboradas.
+
+El objetivo principal es reducir el esfuerzo necesario para preparar ofertas comerciales, mejorar su calidad, facilitar la toma de decisiones y potenciar la reutilización del conocimiento corporativo.
+
+## 2. Stack tecnológico utilizado
+
+El siguiente stack tecnológico es la propuesta inicial, lo iré validando durante el desarrollo del proyecto.
+
+| Componente | Tecnología propuesta |
+|---|---|
+| Frontend | React |
+| Backend | Python y FastAPI |
+| Base de datos relacional | PostgreSQL |
+| Base de datos vectorial | pgvector |
+| Inteligencia artificial | Modelos LLM mediante API |
+| Recuperación de conocimiento | Arquitectura RAG |
+| Autenticación | JWT |
+| Control de versiones | Git y GitHub |
+| Entorno de desarrollo | Visual Studio Code |
+| Programación asistida por IA | Claude Code |
+| Contenedores | Docker |
+| Documentación | Markdown |
+
+## 3. Instalación y ejecución
+
+Actualmente, el proyecto se encuentra en fase de diseño y definición de requisitos.
+El objetivo será proporcionar un procedimiento de instalación reproducible que permita ejecutar la aplicación en un entorno local.
+
+## 4. Estructura del proyecto
+
+Se plantea una arquitectura modular que permita separar las distintas responsabilidades de la aplicación y facilitar su mantenimiento y evolución.
+
+Los principales componentes previstos son:
+
+- **frontend/**: interfaz de usuario.
+- **backend/**: lógica de negocio y servicios API.
+- **database/**: modelos, migraciones y configuración de la base de datos.
+- **ai/**: servicios y componentes de inteligencia artificial.
+- **tests/**: pruebas unitarias y de integración.
+- **docs/**: documentación funcional y técnica.
+- **README.md**: documentación general del proyecto.
+- **.gitignore**: configuración de archivos excluidos del control de versiones.
+- **.env.example**: plantilla de variables de entorno.
+
+La estructura definitiva se actualizará conforme avance el desarrollo.
+
+## 5. Funcionalidades principales
+
+### 5.1. Autenticación y gestión de usuarios
+
+- Registro y autenticación de usuarios.
+- Gestión de sesiones.
+- Control de acceso a las funcionalidades.
+- Gestión de roles y permisos.
+
+### 5.2. Gestión de documentación de licitaciones
+
+- Creación y gestión de oportunidades comerciales.
+- Carga de documentos de licitación.
+- Extracción y análisis de contenido mediante IA.
+- Identificación de requisitos técnicos, económicos y administrativos.
+- Identificación de entregables y criterios de evaluación.
+
+### 5.3. Gestión del conocimiento corporativo
+
+- Carga y clasificación de documentación corporativa.
+- Gestión de metodologías, servicios y capacidades.
+- Incorporación de referencias y experiencias previas.
+- Búsqueda semántica de información.
+- Recuperación de conocimiento relevante para cada oferta.
+
+### 5.4. Histórico de ofertas por cliente
+
+- Registro y consulta de ofertas anteriores.
+- Clasificación de ofertas por cliente, servicio y estado.
+- Reutilización de contenidos y experiencias previas.
+- Consulta de resultados históricos de oportunidades comerciales.
+
+### 5.5. Análisis de viabilidad económica
+
+- Estimación de costes en función de los perfiles profesionales necesarios.
+- Cálculo de costes directos e indirectos.
+- Estimación de ingresos, márgenes y rentabilidad.
+- Comparación de escenarios económicos.
+- Identificación de riesgos económicos.
+
+### 5.6. Análisis de viabilidad técnica
+
+- Identificación de las capacidades requeridas por el cliente.
+- Evaluación de las capacidades disponibles en la empresa.
+- Análisis del grado de cumplimiento de los requisitos.
+- Identificación de brechas de capacidades.
+- Detección de riesgos y dependencias técnicas.
+
+### 5.7. Análisis y propuesta de mejoras de la oferta
+
+- Evaluación de la oferta frente a los requisitos del cliente.
+- Identificación de requisitos no cubiertos.
+- Detección de inconsistencias y carencias.
+- Generación de recomendaciones de mejora mediante IA.
+- Propuesta de elementos diferenciales y de valor añadido.
+
+Las recomendaciones generadas por la inteligencia artificial estarán sujetas a revisión y validación humana.
+
+## 6. Usuario y contraseña de prueba
+
+La aplicación dispondrá de un usuario de demostración que permitirá evaluar sus principales funcionalidades sin necesidad de crear una cuenta.
+El resto de usuarios estarán en la BD con diferentes permisos según el rol.
