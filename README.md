@@ -86,6 +86,14 @@ python -m app.ai.cli ..\data\demo\pliegos\04_pliego_breve_software_gestion.pdf
 
 4. O desde `http://localhost:8000/docs`: sube un pliego a una oportunidad y ejecuta `POST /documents/{id}/extract-requirements`. Cada requisito trae su cita literal del pliego y `quote_verified`, que indica si esa cita existe de verdad en el documento. La revisión humana se hace con `PATCH /requirements/{id}` (aceptar, rechazar o corregir).
 
+### Conocimiento corporativo (fase 3)
+
+Búsqueda por significado en los documentos de la empresa, con embeddings **locales** (sin API ni clave). La primera vez que se usa descarga un modelo de unos 220 MB, así que la primera subida o búsqueda tarda más.
+
+1. Con el backend arrancado, carga el corpus ficticio de ejemplo (desde la carpeta `backend`): `python -m app.ai.load_demo`
+2. En `http://localhost:8000/docs`: `GET /knowledge/search`, por ejemplo con `q = certificación ISO 27001` o `q = experiencia en gestión documental`. Devuelve los fragmentos más parecidos con su documento de origen y una puntuación.
+3. Para añadir tus propios documentos (PDF, .txt o .md): `POST /knowledge/documents`. Para borrarlos: `DELETE /knowledge/documents/{id}`.
+
 Las instrucciones del frontend se añadirán en su fase.
 
 ## 4. Estructura del proyecto
