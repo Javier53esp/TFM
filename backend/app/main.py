@@ -7,10 +7,12 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from . import models, schemas
-from .ai.extractor import ExtractionError, extract_requirements, get_client, quote_is_verified
+from .ai.extractor import ExtractionError, extract_requirements, quote_is_verified
+from .ai.llm import get_llm_client
 from .ai.schemas import Category
 from .config import settings
 from .database import Base, engine, get_db
+from .assessment import router as assessment_router
 from .knowledge import router as knowledge_router
 from .pdf import PdfError, extract_text
 
@@ -29,6 +31,7 @@ app = FastAPI(title="Plataforma de ofertas comerciales", version="0.1.0", lifesp
 
 
 app.include_router(knowledge_router)
+app.include_router(assessment_router)
 
 
 @app.get("/health")
@@ -118,11 +121,6 @@ def get_document(document_id: int, db: Session = Depends(get_db)):
     if doc is None:
         raise HTTPException(404, "Documento no encontrado")
     return doc
-
-
-def get_llm_client():
-    """Dependencia que entrega el cliente de la IA (los tests la sustituyen por uno falso)."""
-    return get_client()
 
 
 @app.post(

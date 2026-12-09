@@ -32,6 +32,7 @@ class KnowledgeDocumentOut(BaseModel):
 
 
 class SearchHit(BaseModel):
+    chunk_id: int
     document_id: int
     document_title: str
     category: str
@@ -123,6 +124,23 @@ def _cosine(a: list[float], b: list[float]) -> float:
     return sum(x * y for x, y in zip(a, b, strict=True)) / (na * nb) if na and nb else 0.0
 
 
+def search_chunks(
+    db: Session, query_vec: list[float], limit: int
+) -> list[tuple[models.KnowledgeChunk, float]]:
+    """Los `limit` fragmentos más parecidos al vector, con su similitud coseno."""
+    chunk = models.KnowledgeChunk
+
+    if db.get_bind().dialect.name == "postgresql":
+        distance = chunk.embedding.cosine_distance(query_vec)
+        rows = db.execute(select(chunk, distance).order_by(distance).limit(limit)).all()
+        return [(c, 1.0 - float(d)) for c, d in rows]
+
+    # SQLite (tests): se calcula en Python
+    everything = db.scalars(select(chunk)).all()
+    scored = [(c, _cosine(query_vec, list(c.embedding))) for c in everything]
+    return sorted(scored, key=lambda pair: pair[1], reverse=True)[:limit]
+
+
 @router.get("/search", response_model=list[SearchHit])
 def search_knowledge(
     q: str = Query(min_length=2, max_length=500),
@@ -132,24 +150,9 @@ def search_knowledge(
 ):
     """Búsqueda semántica: devuelve los fragmentos más parecidos a la pregunta, con su fuente."""
     query_vec = embedder.embed([q])[0]
-    chunk = models.KnowledgeChunk
-
-    if db.get_bind().dialect.name == "postgresql":
-        distance = chunk.embedding.cosine_distance(query_vec)
-        rows = db.execute(
-            select(chunk, distance).order_by(distance).limit(limit)
-        ).all()
-        scored = [(c, 1.0 - float(d)) for c, d in rows]
-    else:  # SQLite (tests): se calcula en Python
-        everything = db.scalars(select(chunk)).all()
-        scored = sorted(
-            ((c, _cosine(query_vec, list(c.embedding))) for c in everything),
-            key=lambda pair: pair[1],
-            reverse=True,
-        )[:limit]
-
     return [
         SearchHit(
+            chunk_id=c.id,
             document_id=c.document_id,
             document_title=c.document.title,
             category=c.document.category,
@@ -157,5 +160,5 @@ def search_knowledge(
             text=c.text,
             score=round(score, 4),
         )
-        for c, score in scored
+        for c, score in search_chunks(db, query_vec, limit)
     ]

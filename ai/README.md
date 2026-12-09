@@ -7,3 +7,5 @@ El código de IA vive en `backend/app/ai/` (así se importa directamente desde l
 - `cli.py`: prueba rápida desde la terminal con un PDF.
 - `embeddings.py`: embeddings locales (fastembed) y troceado de textos.
 - `load_demo.py`: carga el corpus ficticio de `data/demo/empresa` en la API.
+- `assessor.py`: contraste de requisitos con el conocimiento (evidencias recuperadas + clasificación con IA).
+- `llm.py`: llamada común a la API de Anthropic con salida estructurada.
