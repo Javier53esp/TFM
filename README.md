@@ -2,9 +2,9 @@
 
 ## Contexto del alumno
 
-Tengo 53 años, no tengo estudios previos de programación y este es mi primer proyecto de programación.
+No tengo estudios previos de programación y este es mi primer proyecto de programación.
 Después de haber cursado el Master, tengo muchas ideas, muuuuchas dudas y aspiro a divertirme construyendo este proyecto y no hacerlo por cumplir.
-Por eso, para cumplir con el requisito de FUNDAE, entrego la propuesta para irlo desarrollando, según vaya teniendo disponibilidad (trabajo full time y dos hijos).
+Por eso, para cumplir con el requisito de FUNDAE, entrego la propuesta para irlo desarrollando, según vaya teniendo disponibilidad (trabajo a jornada completa).
 Si hay algo que no sea correcto en este planteamiento, lo cambio antes de empezar a construir nada.
 Gracias!!
 
