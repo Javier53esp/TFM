@@ -25,6 +25,10 @@ class Settings(BaseSettings):
     llm_api_key: str = ""
     llm_model: str = ""
 
+    # Embeddings locales (sin API). La columna de la base de datos es de 384 dimensiones:
+    # si se cambia a un modelo con otra dimensión hay que cambiarla también.
+    embedding_model: str = "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
+
     upload_dir: Path = ROOT_DIR / "data" / "uploads"
     max_upload_mb: int = 20
 

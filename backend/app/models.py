@@ -1,8 +1,10 @@
 from datetime import datetime, timezone
 
-from sqlalchemy import Boolean, DateTime, ForeignKey, Integer, String, Text
+from pgvector.sqlalchemy import Vector
+from sqlalchemy import JSON, Boolean, DateTime, ForeignKey, Integer, String, Text
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
+from .ai.embeddings import EMBEDDING_DIM
 from .database import Base
 
 
@@ -66,3 +68,37 @@ class Requirement(Base):
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now)
 
     document: Mapped[Document] = relationship(back_populates="requirements")
+
+
+class KnowledgeDocument(Base):
+    """Documento del conocimiento corporativo (metodologías, servicios, referencias...)."""
+
+    __tablename__ = "knowledge_documents"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    title: Mapped[str] = mapped_column(String(200))
+    category: Mapped[str] = mapped_column(String(30))
+    filename: Mapped[str] = mapped_column(String(255))
+    size_bytes: Mapped[int] = mapped_column(Integer)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now)
+
+    chunks: Mapped[list["KnowledgeChunk"]] = relationship(
+        back_populates="document",
+        cascade="all, delete-orphan",
+        order_by="KnowledgeChunk.position",
+    )
+
+
+class KnowledgeChunk(Base):
+    """Fragmento de un documento con su vector, para la búsqueda semántica."""
+
+    __tablename__ = "knowledge_chunks"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    document_id: Mapped[int] = mapped_column(ForeignKey("knowledge_documents.id"))
+    position: Mapped[int] = mapped_column(Integer)
+    text: Mapped[str] = mapped_column(Text)
+    # pgvector en PostgreSQL; JSON solo en SQLite (tests).
+    embedding = mapped_column(Vector(EMBEDDING_DIM).with_variant(JSON(), "sqlite"))
+
+    document: Mapped[KnowledgeDocument] = relationship(back_populates="chunks")

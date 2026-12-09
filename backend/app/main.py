@@ -11,17 +11,24 @@ from .ai.extractor import ExtractionError, extract_requirements, get_client, quo
 from .ai.schemas import Category
 from .config import settings
 from .database import Base, engine, get_db
+from .knowledge import router as knowledge_router
 from .pdf import PdfError, extract_text
 
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     # Fase 1: las tablas se crean al arrancar. Más adelante se usarán migraciones.
+    if engine.dialect.name == "postgresql":
+        with engine.begin() as conn:
+            conn.exec_driver_sql("CREATE EXTENSION IF NOT EXISTS vector")
     Base.metadata.create_all(engine)
     yield
 
 
 app = FastAPI(title="Plataforma de ofertas comerciales", version="0.1.0", lifespan=lifespan)
+
+
+app.include_router(knowledge_router)
 
 
 @app.get("/health")
