@@ -105,7 +105,17 @@ Orden de uso en `http://localhost:8000/docs`:
 4. `GET /documents/{id}/assessments`: cada requisito con su valoración y evidencias. Los requisitos que hayas rechazado no cuentan.
 5. `PATCH /assessments/{id}`: corregir el estado o la justificación (queda marcado como corregido por una persona).
 
-Las instrucciones del frontend se añadirán en su fase.
+### Interfaz web (fase 5)
+
+Requisitos: [Node.js](https://nodejs.org) 20 o superior (LTS). Con el backend arrancado, en otra consola:
+
+```powershell
+cd frontend
+npm install
+npm run dev
+```
+
+Abre <http://localhost:5173>. Más detalles en `frontend/README.md`.
 
 ## 4. Estructura del proyecto
 

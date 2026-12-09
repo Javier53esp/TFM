@@ -1,0 +1,133 @@
+import { useState } from "react";
+import { api } from "../api.js";
+import { useAction, useFetch } from "../hooks.js";
+import { ErrorBanner, Loading } from "../components/Feedback.jsx";
+
+const CATEGORIES = {
+  metodologia: "Metodología",
+  servicio: "Servicio",
+  referencia: "Referencia",
+  perfil: "Perfil",
+  certificacion: "Certificación",
+  otro: "Otro",
+};
+
+export default function Conocimiento() {
+  const docs = useFetch(() => api.listKnowledge());
+  const [title, setTitle] = useState("");
+  const [category, setCategory] = useState("otro");
+  const [file, setFile] = useState(null);
+  const [query, setQuery] = useState("");
+  const [hits, setHits] = useState(null);
+  const upload = useAction();
+  const search = useAction();
+  const remove = useAction();
+
+  async function submitUpload(e) {
+    e.preventDefault();
+    if (!file) return;
+    const ok = await upload.run(() => api.uploadKnowledge(file, { title: title.trim(), category }));
+    if (ok) {
+      setTitle("");
+      setFile(null);
+      e.target.reset();
+      docs.reload();
+    }
+  }
+
+  async function submitSearch(e) {
+    e.preventDefault();
+    const result = await search.run(() => api.searchKnowledge(query.trim()));
+    if (result) setHits(result);
+  }
+
+  async function del(doc) {
+    if (!window.confirm(`¿Borrar «${doc.title}» y sus fragmentos?`)) return;
+    if ((await remove.run(() => api.deleteKnowledge(doc.id))) !== undefined) docs.reload();
+  }
+
+  return (
+    <>
+      <h1>Conocimiento corporativo</h1>
+      <p className="muted">Documentos de la empresa (metodologías, servicios, referencias, perfiles, certificaciones). Se usan para contrastar los requisitos de los pliegos.</p>
+
+      <form className="card form-row" onSubmit={submitUpload}>
+        <label>
+          Archivo (PDF, .txt o .md)
+          <input type="file" accept=".pdf,.txt,.md" onChange={(e) => setFile(e.target.files[0] ?? null)} required />
+        </label>
+        <label>
+          Título (opcional)
+          <input value={title} onChange={(e) => setTitle(e.target.value)} maxLength={200} />
+        </label>
+        <label>
+          Categoría
+          <select value={category} onChange={(e) => setCategory(e.target.value)}>
+            {Object.entries(CATEGORIES).map(([k, v]) => (
+              <option key={k} value={k}>
+                {v}
+              </option>
+            ))}
+          </select>
+        </label>
+        <button type="submit" disabled={upload.busy || !file}>
+          Subir
+        </button>
+      </form>
+      {upload.busy && <Loading text="Subiendo y calculando vectores (la primera vez descarga el modelo, puede tardar)…" />}
+      <ErrorBanner error={upload.error} />
+      <ErrorBanner error={docs.error} />
+      <ErrorBanner error={remove.error} />
+
+      <h2>Documentos</h2>
+      {docs.loading && <Loading />}
+      {docs.data && docs.data.length === 0 && <p className="muted">Aún no hay documentos de conocimiento.</p>}
+      {docs.data && docs.data.length > 0 && (
+        <ul className="list">
+          {docs.data.map((d) => (
+            <li key={d.id} className="list-row">
+              <span>
+                <strong>{d.title}</strong>
+                <span className="muted">
+                  {" "}
+                  · {CATEGORIES[d.category] ?? d.category} · {d.chunk_count} fragmentos
+                </span>
+              </span>
+              <button className="link" onClick={() => del(d)} disabled={remove.busy}>
+                Borrar
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
+
+      <h2>Búsqueda por significado</h2>
+      <form className="card form-row" onSubmit={submitSearch}>
+        <label className="grow">
+          ¿Qué quieres saber de la empresa?
+          <input value={query} onChange={(e) => setQuery(e.target.value)} minLength={2} required placeholder="p. ej. experiencia en gestión documental" />
+        </label>
+        <button type="submit" disabled={search.busy || query.trim().length < 2}>
+          Buscar
+        </button>
+      </form>
+      {search.busy && <Loading text="Buscando…" />}
+      <ErrorBanner error={search.error} />
+      {hits && hits.length === 0 && <p className="muted">Sin resultados. ¿Has subido documentos?</p>}
+      {hits && hits.length > 0 && (
+        <ul className="req-list">
+          {hits.map((h) => (
+            <li key={h.chunk_id} className="card">
+              <div className="req-head">
+                <strong>{h.document_title}</strong>
+                <span className="tag">{CATEGORIES[h.category] ?? h.category}</span>
+                <span className="tag">Similitud {(h.score * 100).toFixed(0)} %</span>
+              </div>
+              <p>{h.text}</p>
+            </li>
+          ))}
+        </ul>
+      )}
+    </>
+  );
+}
