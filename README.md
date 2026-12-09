@@ -39,23 +39,39 @@ El siguiente stack tecnológico es la propuesta inicial, lo iré validando duran
 
 ## 3. Instalación y ejecución
 
-Actualmente, el proyecto se encuentra en fase de diseño y definición de requisitos.
-El objetivo será proporcionar un procedimiento de instalación reproducible que permita ejecutar la aplicación en un entorno local.
+Estado: **fase 0** (solo la base de datos). El plan completo está en [docs/propuesta_MVP.md](docs/propuesta_MVP.md).
+
+Requisitos: Git y Docker Desktop.
+
+```bash
+git clone https://github.com/Javier53esp/TFM.git
+cd TFM
+cp .env.example .env        # en Windows (PowerShell): copy .env.example .env
+# edita .env y cambia las contraseñas
+docker compose up -d        # arranca PostgreSQL con pgvector
+docker compose ps           # el servicio "db" debe aparecer como healthy
+```
+
+Para comprobar que pgvector está activo:
+
+```bash
+docker compose exec db psql -U tfm -d tfm -c "SELECT extname FROM pg_extension;"
+```
+
+Debe aparecer `vector` en la lista. Las instrucciones del backend y del frontend se añadirán en sus fases.
 
 ## 4. Estructura del proyecto
 
-Se plantea una arquitectura modular que permita separar las distintas responsabilidades de la aplicación y facilitar su mantenimiento y evolución.
+Arquitectura modular que separa las responsabilidades de la aplicación:
 
-Los principales componentes previstos son:
-
-- **frontend/**: interfaz de usuario.
-- **backend/**: lógica de negocio y servicios API.
-- **database/**: modelos, migraciones y configuración de la base de datos.
-- **ai/**: servicios y componentes de inteligencia artificial.
+- **frontend/**: interfaz de usuario (React, fase 5).
+- **backend/**: lógica de negocio y API (FastAPI, fase 1).
+- **database/**: modelos, migraciones y scripts de inicialización (`init/`).
+- **ai/**: extracción de requisitos, RAG y prompts (fase 2).
 - **tests/**: pruebas unitarias y de integración.
-- **docs/**: documentación funcional y técnica.
-- **README.md**: documentación general del proyecto.
-- **.gitignore**: configuración de archivos excluidos del control de versiones.
+- **docs/**: documentación funcional y técnica (incluye la propuesta de MVP).
+- **data/demo/**: datos de demostración (públicos o ficticios).
+- **docker-compose.yml**: servicios en contenedores.
 - **.env.example**: plantilla de variables de entorno.
 
 La estructura definitiva se actualizará conforme avance el desarrollo.

@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Entorno y secretos
+.env
+*.pem
+
+# Node
+node_modules/
+frontend/dist/
+
+# Datos locales
+pgdata/
+data/uploads/
+
+# Editor / sistema
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
