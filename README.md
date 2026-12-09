@@ -94,6 +94,17 @@ Búsqueda por significado en los documentos de la empresa, con embeddings **loca
 2. En `http://localhost:8000/docs`: `GET /knowledge/search`, por ejemplo con `q = certificación ISO 27001` o `q = experiencia en gestión documental`. Devuelve los fragmentos más parecidos con su documento de origen y una puntuación.
 3. Para añadir tus propios documentos (PDF, .txt o .md): `POST /knowledge/documents`. Para borrarlos: `DELETE /knowledge/documents/{id}`.
 
+### Contraste con el conocimiento corporativo (fase 4)
+
+Para cada requisito de un pliego, el sistema busca en el conocimiento de la empresa los fragmentos más parecidos y la IA decide si **se cumple**, **se cumple en parte** o hay una **brecha**, explicando por qué y citando los fragmentos usados. La IA solo ve esos fragmentos; si cita uno que no se le dio, se descarta y el requisito pasa a brecha. Necesita la clave de la fase 2.
+
+Orden de uso en `http://localhost:8000/docs`:
+1. Sube un pliego a una oportunidad y extrae sus requisitos (fase 2).
+2. Carga el conocimiento de la empresa (fase 3, por ejemplo con `python -m app.ai.load_demo`).
+3. `POST /documents/{id}/assess-requirements`: devuelve un resumen (cumple, parcial, brecha, sin evaluar y brechas en requisitos obligatorios).
+4. `GET /documents/{id}/assessments`: cada requisito con su valoración y evidencias. Los requisitos que hayas rechazado no cuentan.
+5. `PATCH /assessments/{id}`: corregir el estado o la justificación (queda marcado como corregido por una persona).
+
 Las instrucciones del frontend se añadirán en su fase.
 
 ## 4. Estructura del proyecto

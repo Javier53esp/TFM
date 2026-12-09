@@ -68,6 +68,9 @@ class Requirement(Base):
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now)
 
     document: Mapped[Document] = relationship(back_populates="requirements")
+    assessment: Mapped["RequirementAssessment | None"] = relationship(
+        back_populates="requirement", cascade="all, delete-orphan", uselist=False
+    )
 
 
 class KnowledgeDocument(Base):
@@ -102,3 +105,21 @@ class KnowledgeChunk(Base):
     embedding = mapped_column(Vector(EMBEDDING_DIM).with_variant(JSON(), "sqlite"))
 
     document: Mapped[KnowledgeDocument] = relationship(back_populates="chunks")
+
+
+class RequirementAssessment(Base):
+    """Contraste de un requisito con el conocimiento corporativo (cumple, parcial o brecha)."""
+
+    __tablename__ = "requirement_assessments"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    requirement_id: Mapped[int] = mapped_column(ForeignKey("requirements.id"), unique=True)
+    status: Mapped[str] = mapped_column(String(20))  # cumple | parcial | brecha
+    justification: Mapped[str] = mapped_column(Text, default="")
+    # Copia de los fragmentos usados como evidencia (sigue ahí aunque se borre el documento).
+    evidence = mapped_column(JSON, default=list)
+    # True si una persona ha corregido el resultado de la IA.
+    human_modified: Mapped[bool] = mapped_column(Boolean, default=False)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now)
+
+    requirement: Mapped[Requirement] = relationship(back_populates="assessment")

@@ -54,3 +54,42 @@ class RequirementUpdate(BaseModel):
     category: str | None = None
     mandatory: bool | None = None
     review_status: Literal["pending", "accepted", "rejected"] | None = None
+
+
+class EvidenceOut(BaseModel):
+    chunk_id: int
+    document_id: int
+    document_title: str
+    text: str
+    score: float
+
+
+class AssessmentOut(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: int
+    status: str
+    justification: str
+    evidence: list[EvidenceOut]
+    human_modified: bool
+
+
+class AssessmentUpdate(BaseModel):
+    """Corrección humana del contraste."""
+
+    status: Literal["cumple", "parcial", "brecha"] | None = None
+    justification: str | None = None
+
+
+class RequirementWithAssessment(BaseModel):
+    requirement: RequirementOut
+    assessment: AssessmentOut | None
+
+
+class AssessmentSummary(BaseModel):
+    total: int  # requisitos no rechazados
+    cumple: int
+    parcial: int
+    brecha: int
+    sin_evaluar: int
+    brechas_obligatorias: int  # requisitos obligatorios en brecha

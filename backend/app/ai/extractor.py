@@ -7,9 +7,7 @@ realmente en el texto (si no, se marca como no verificada).
 
 import re
 
-import anthropic
-
-from ..config import settings
+from .llm import LLMError, get_client, parse_structured
 from .schemas import ExtractedRequirement, ExtractionResult
 
 # Un pliego grande cabe de sobra (1M de tokens de contexto); este tope solo evita
@@ -39,8 +37,7 @@ del que sale el requisito (máximo unas 300 palabras). No inventes ni resumas en
 """
 
 
-class ExtractionError(Exception):
-    """No se han podido extraer requisitos (mensaje apto para el usuario)."""
+ExtractionError = LLMError  # nombre histórico: se mantiene por compatibilidad
 
 
 def normalize(text: str) -> str:
@@ -53,37 +50,18 @@ def quote_is_verified(quote: str, document_text: str) -> bool:
     return bool(q) and q in normalize(document_text)
 
 
-def get_client() -> anthropic.Anthropic:
-    """Cliente real. Usa LLM_API_KEY del .env o, si no, ANTHROPIC_API_KEY del entorno."""
-    return anthropic.Anthropic(api_key=settings.llm_api_key or None)
-
-
 def extract_requirements(
-    document_text: str, client: anthropic.Anthropic | None = None
+    document_text: str, client=None
 ) -> list[ExtractedRequirement]:
     if not document_text.strip():
         raise ExtractionError("El documento no tiene texto (¿es un PDF escaneado?).")
     if len(document_text) > MAX_CHARS:
         raise ExtractionError("El documento es demasiado largo para analizarlo de una vez.")
 
-    client = client or get_client()
-    try:
-        response = client.messages.parse(
-            model=settings.llm_model_name,
-            max_tokens=16000,
-            system=SYSTEM_PROMPT,
-            messages=[
-                {"role": "user", "content": f"<pliego>\n{document_text}\n</pliego>"}
-            ],
-            output_format=ExtractionResult,
-        )
-    except anthropic.AuthenticationError as exc:
-        raise ExtractionError("La clave de la API de Anthropic no es válida.") from exc
-    except anthropic.APIError as exc:
-        raise ExtractionError(f"Error al llamar a la API de Anthropic: {exc.__class__.__name__}.") from exc
-
-    if response.stop_reason == "refusal":
-        raise ExtractionError("El modelo ha rechazado analizar este documento.")
-    if response.stop_reason == "max_tokens" or response.parsed_output is None:
-        raise ExtractionError("La respuesta del modelo está incompleta; prueba con un documento más corto.")
-    return response.parsed_output.requirements
+    result = parse_structured(
+        client or get_client(),
+        SYSTEM_PROMPT,
+        f"<pliego>\n{document_text}\n</pliego>",
+        ExtractionResult,
+    )
+    return result.requirements

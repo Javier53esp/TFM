@@ -60,38 +60,38 @@ def _make_client(engine, tmp_path, monkeypatch):
 
 @pytest.fixture()
 def client(tmp_path, monkeypatch):
+    """Cliente de pruebas. Por defecto usa SQLite en memoria (rápido, sin Docker).
+
+    Si se define TEST_DATABASE_URL, TODA la batería de tests corre contra esa PostgreSQL
+    con pgvector real (por ejemplo postgresql+psycopg://usuario:clave@localhost:5432/tfm_test).
+    Ojo: esa base de datos se vacía en cada test; no uses la de desarrollo.
+    """
     from sqlalchemy.pool import StaticPool
 
     from app import database
 
-    engine = database.create_engine(
-        "sqlite://", connect_args={"check_same_thread": False}, poolclass=StaticPool
-    )
+    url = os.environ.get("TEST_DATABASE_URL")
+    if url:
+        engine = database.create_engine(url)
+        database.Base.metadata.drop_all(engine)
+    else:
+        engine = database.create_engine(
+            "sqlite://", connect_args={"check_same_thread": False}, poolclass=StaticPool
+        )
     test_client, main = _make_client(engine, tmp_path, monkeypatch)
     yield test_client
     main.app.dependency_overrides.clear()
+    if url:
+        database.Base.metadata.drop_all(engine)
+        engine.dispose()
 
 
 @pytest.fixture()
-def pg_client(tmp_path, monkeypatch):
-    """Igual que `client` pero con PostgreSQL + pgvector reales.
-
-    Solo se ejecuta si se define TEST_DATABASE_URL (una base de datos de pruebas que se
-    vacía al terminar). Por ejemplo: postgresql+psycopg://tfm:clave@localhost:5432/tfm_test
-    """
-    url = os.environ.get("TEST_DATABASE_URL")
-    if not url:
+def pg_client(client):
+    """Para los tests que solo tienen sentido con PostgreSQL real."""
+    if not os.environ.get("TEST_DATABASE_URL"):
         pytest.skip("Define TEST_DATABASE_URL para probar con PostgreSQL real")
-
-    from app import database
-
-    engine = database.create_engine(url)
-    database.Base.metadata.drop_all(engine)
-    test_client, main = _make_client(engine, tmp_path, monkeypatch)
-    yield test_client
-    main.app.dependency_overrides.clear()
-    database.Base.metadata.drop_all(engine)
-    engine.dispose()
+    return client
 
 
 class FakeMessages:
@@ -104,7 +104,8 @@ class FakeMessages:
         self.calls.append(kwargs)
         if self.error:
             raise self.error
-        return SimpleNamespace(parsed_output=self.result, stop_reason=self.stop_reason)
+        result = self.result(kwargs) if callable(self.result) else self.result
+        return SimpleNamespace(parsed_output=result, stop_reason=self.stop_reason)
 
 
 class FakeLLM:
