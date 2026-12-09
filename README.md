@@ -58,7 +58,23 @@ Para comprobar que pgvector está activo:
 docker compose exec db psql -U tfm -d tfm -c "SELECT extname FROM pg_extension;"
 ```
 
-Debe aparecer `vector` en la lista. Las instrucciones del backend y del frontend se añadirán en sus fases.
+Debe aparecer `vector` en la lista.
+
+### Backend (fase 1)
+
+Requisitos: Python 3.11 o superior y la base de datos arrancada (paso anterior).
+
+```powershell
+cd backend
+python -m venv .venv
+.venv\Scripts\Activate.ps1          # en Linux/macOS: source .venv/bin/activate
+pip install -r requirements-dev.txt
+uvicorn app.main:app --reload
+```
+
+Abre <http://localhost:8000/docs>: desde esa página puedes crear una oportunidad, subir un pliego en PDF y ver el texto extraído. Para ejecutar los tests (no necesitan Docker), desde la raíz del repositorio: `python -m pytest`.
+
+Las instrucciones del frontend se añadirán en su fase.
 
 ## 4. Estructura del proyecto
 
