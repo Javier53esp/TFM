@@ -74,6 +74,18 @@ uvicorn app.main:app --reload
 
 Abre <http://localhost:8000/docs>: desde esa página puedes crear una oportunidad, subir un pliego en PDF y ver el texto extraído. Para ejecutar los tests (no necesitan Docker), desde la raíz del repositorio: `python -m pytest`.
 
+### Extracción de requisitos con IA (fase 2)
+
+1. Crea una clave en la [consola de Anthropic](https://console.anthropic.com) (Settings, API keys) y pégala en tu `.env` como `LLM_API_KEY=...`. Nunca la subas a GitHub ni la compartas.
+2. El modelo por defecto es `claude-sonnet-5-5` (más barato). Para más calidad, pon `LLM_MODEL=claude-opus-5-5`.
+3. Prueba rápida sin base de datos, desde la carpeta `backend` con el entorno activado:
+
+```powershell
+python -m app.ai.cli ..\data\demo\pliegos\04_pliego_breve_software_gestion.pdf
+```
+
+4. O desde `http://localhost:8000/docs`: sube un pliego a una oportunidad y ejecuta `POST /documents/{id}/extract-requirements`. Cada requisito trae su cita literal del pliego y `quote_verified`, que indica si esa cita existe de verdad en el documento. La revisión humana se hace con `PATCH /requirements/{id}` (aceptar, rechazar o corregir).
+
 Las instrucciones del frontend se añadirán en su fase.
 
 ## 4. Estructura del proyecto

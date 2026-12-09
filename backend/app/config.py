@@ -21,8 +21,16 @@ class Settings(BaseSettings):
     # Si se define, tiene prioridad sobre las variables POSTGRES_* (útil en tests).
     database_url: str | None = None
 
+    # Inteligencia artificial. Si LLM_API_KEY está vacío se usa ANTHROPIC_API_KEY del entorno.
+    llm_api_key: str = ""
+    llm_model: str = ""
+
     upload_dir: Path = ROOT_DIR / "data" / "uploads"
     max_upload_mb: int = 20
+
+    @property
+    def llm_model_name(self) -> str:
+        return self.llm_model or "claude-sonnet-5-5"
 
     @property
     def sqlalchemy_url(self) -> str:
