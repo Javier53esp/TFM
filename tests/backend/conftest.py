@@ -51,3 +51,34 @@ def make_pdf(text: str | None) -> bytes:
 @pytest.fixture()
 def pdf_bytes():
     return make_pdf
+
+
+class FakeMessages:
+    def __init__(self, result=None, stop_reason="end_turn", error=None):
+        self.result, self.stop_reason, self.error, self.calls = result, stop_reason, error, []
+
+    def parse(self, **kwargs):
+        from types import SimpleNamespace
+
+        self.calls.append(kwargs)
+        if self.error:
+            raise self.error
+        return SimpleNamespace(parsed_output=self.result, stop_reason=self.stop_reason)
+
+
+class FakeLLM:
+    def __init__(self, **kwargs):
+        self.messages = FakeMessages(**kwargs)
+
+
+@pytest.fixture()
+def use_llm(client):
+    """Sustituye el cliente de IA por uno falso: use_llm(FakeLLM(result=...))."""
+    from app import main
+
+    def _use(fake):
+        main.app.dependency_overrides[main.get_llm_client] = lambda: fake
+        return fake
+
+    yield _use
+    main.app.dependency_overrides.pop(main.get_llm_client, None)

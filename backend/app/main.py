@@ -7,6 +7,8 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from . import models, schemas
+from .ai.extractor import ExtractionError, extract_requirements, get_client, quote_is_verified
+from .ai.schemas import Category
 from .config import settings
 from .database import Base, engine, get_db
 from .pdf import PdfError, extract_text
@@ -109,3 +111,75 @@ def get_document(document_id: int, db: Session = Depends(get_db)):
     if doc is None:
         raise HTTPException(404, "Documento no encontrado")
     return doc
+
+
+def get_llm_client():
+    """Dependencia que entrega el cliente de la IA (los tests la sustituyen por uno falso)."""
+    return get_client()
+
+
+@app.post(
+    "/documents/{document_id}/extract-requirements",
+    response_model=list[schemas.RequirementOut],
+    status_code=201,
+)
+def extract_document_requirements(
+    document_id: int,
+    replace: bool = False,
+    db: Session = Depends(get_db),
+    llm=Depends(get_llm_client),
+):
+    """Extrae con IA los requisitos del documento. Con ?replace=true sustituye los anteriores."""
+    doc = db.get(models.Document, document_id)
+    if doc is None:
+        raise HTTPException(404, "Documento no encontrado")
+    if doc.requirements and not replace:
+        raise HTTPException(
+            409, "El documento ya tiene requisitos. Usa replace=true para volver a extraerlos."
+        )
+
+    try:
+        extracted = extract_requirements(doc.text, client=llm)
+    except ExtractionError as exc:
+        raise HTTPException(502, str(exc)) from exc
+
+    doc.requirements.clear()
+    for item in extracted:
+        doc.requirements.append(
+            models.Requirement(
+                code=(item.code or None),
+                text=item.text,
+                category=item.category,
+                mandatory=item.mandatory,
+                source_quote=item.source_quote,
+                quote_verified=quote_is_verified(item.source_quote, doc.text),
+            )
+        )
+    db.commit()
+    return doc.requirements
+
+
+@app.get("/documents/{document_id}/requirements", response_model=list[schemas.RequirementOut])
+def list_requirements(document_id: int, db: Session = Depends(get_db)):
+    doc = db.get(models.Document, document_id)
+    if doc is None:
+        raise HTTPException(404, "Documento no encontrado")
+    return doc.requirements
+
+
+@app.patch("/requirements/{requirement_id}", response_model=schemas.RequirementOut)
+def update_requirement(
+    requirement_id: int, data: schemas.RequirementUpdate, db: Session = Depends(get_db)
+):
+    """Revisión humana: aceptar, rechazar o corregir un requisito."""
+    req = db.get(models.Requirement, requirement_id)
+    if req is None:
+        raise HTTPException(404, "Requisito no encontrado")
+    changes = data.model_dump(exclude_unset=True)
+    if "category" in changes and changes["category"] not in Category.__args__:
+        raise HTTPException(422, f"Categoría no válida. Opciones: {', '.join(Category.__args__)}")
+    for key, value in changes.items():
+        if value is not None:
+            setattr(req, key, value)
+    db.commit()
+    return req

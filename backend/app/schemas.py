@@ -1,4 +1,5 @@
 from datetime import datetime
+from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field
 
@@ -30,3 +31,26 @@ class DocumentOut(BaseModel):
 
 class DocumentDetail(DocumentOut):
     text: str
+
+
+class RequirementOut(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: int
+    document_id: int
+    code: str | None
+    text: str
+    category: str
+    mandatory: bool
+    source_quote: str
+    quote_verified: bool
+    review_status: str
+
+
+class RequirementUpdate(BaseModel):
+    """Corrección humana de un requisito: todos los campos son opcionales."""
+
+    text: str | None = Field(default=None, min_length=1)
+    category: str | None = None
+    mandatory: bool | None = None
+    review_status: Literal["pending", "accepted", "rejected"] | None = None
