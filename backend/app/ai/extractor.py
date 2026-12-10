@@ -28,7 +28,10 @@ descripciones generales, antecedentes ni texto legal genérico.
 - `code`: el identificador que use el pliego (por ejemplo "RT-01", "3.2", "Requisito 5") o null si no tiene.
 - `text`: el requisito redactado de forma clara y breve, en español.
 - `category`: una de tecnico, economico, administrativo, equipo, entregable, plazo, \
-criterio_valoracion, otro.
+criterio_valoracion, informativo, otro. Usa `informativo` para datos del contrato que el \
+licitador no puede "cumplir" con documentación de empresa: presupuesto base, plazo de ejecución \
+del contrato y puntos o ponderación de los criterios de valoración. Las mejoras concretas que \
+puntúan (por ejemplo OCR) siguen siendo criterio_valoracion.
 - `mandatory`: true si es obligatorio (debe, deberá, se exigirá, mínimo...); false si es \
 opcional o una mejora que puntúa (puede, se valorará, mejora...).
 - `source_quote`: copia LITERAL, sin cambiar ni una palabra, la frase o fragmento del pliego \
@@ -64,4 +67,19 @@ def extract_requirements(
         f"<pliego>\n{document_text}\n</pliego>",
         ExtractionResult,
     )
-    return result.requirements
+    return unique_codes(result.requirements)
+
+
+def unique_codes(reqs: list[ExtractedRequirement]) -> list[ExtractedRequirement]:
+    """Si un código se repite (una cláusula separada en varios requisitos), añade a, b, c…"""
+    total: dict[str, int] = {}
+    for r in reqs:
+        if r.code:
+            total[r.code] = total.get(r.code, 0) + 1
+    seen: dict[str, int] = {}
+    for r in reqs:
+        if r.code and total[r.code] > 1:
+            n = seen.get(r.code, 0)
+            seen[r.code] = n + 1
+            r.code = f"{r.code}{chr(ord('a') + n)}" if n < 26 else f"{r.code}-{n + 1}"
+    return reqs

@@ -13,7 +13,7 @@ from .knowledge import get_embedder_dep, search_chunks
 
 router = APIRouter(tags=["contraste"])
 
-EVIDENCES_PER_REQUIREMENT = 5
+EVIDENCES_PER_REQUIREMENT = 8
 
 
 def _get_document(db: Session, document_id: int) -> models.Document:
@@ -26,6 +26,11 @@ def _get_document(db: Session, document_id: int) -> models.Document:
 def _active(doc: models.Document) -> list[models.Requirement]:
     """Requisitos que cuentan: los que una persona no ha rechazado."""
     return [r for r in doc.requirements if r.review_status != "rejected"]
+
+
+def _evaluable(doc: models.Document) -> list[models.Requirement]:
+    """Requisitos que se contrastan: no rechazados y que no son solo datos del contrato."""
+    return [r for r in _active(doc) if r.category != "informativo"]
 
 
 @router.post(
@@ -42,7 +47,7 @@ def assess_document_requirements(
 ):
     """Contrasta con IA cada requisito con el conocimiento corporativo. `replace=true` repite."""
     doc = _get_document(db, document_id)
-    requirements = _active(doc)
+    requirements = _evaluable(doc)
     if not requirements:
         raise HTTPException(409, "El documento no tiene requisitos por contrastar. Extráelos primero.")
     if not db.scalar(select(func.count(models.KnowledgeChunk.id))):
@@ -96,7 +101,7 @@ def assess_document_requirements(
 
 
 def _summary(doc: models.Document) -> schemas.AssessmentSummary:
-    active = _active(doc)
+    active = _evaluable(doc)
     counts = {"cumple": 0, "parcial": 0, "brecha": 0}
     mandatory_gaps = 0
     for req in active:
@@ -106,6 +111,7 @@ def _summary(doc: models.Document) -> schemas.AssessmentSummary:
                 mandatory_gaps += 1
     return schemas.AssessmentSummary(
         total=len(active),
+        informativos=sum(1 for r in _active(doc) if r.category == "informativo"),
         sin_evaluar=sum(1 for r in active if r.assessment is None),
         brechas_obligatorias=mandatory_gaps,
         **counts,

@@ -93,3 +93,4 @@ class AssessmentSummary(BaseModel):
     brecha: int
     sin_evaluar: int
     brechas_obligatorias: int  # requisitos obligatorios en brecha
+    informativos: int = 0  # datos del contrato que no se contrastan

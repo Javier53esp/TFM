@@ -36,7 +36,7 @@ menos experiencia o menos cantidad de la exigida, o una certificación de nivel 
 - `justification`: una o dos frases en español que expliquen la decisión citando los hechos de las evidencias.
 - `evidence_chunk_ids`: los ids de las evidencias en las que te basas (vacío si es una brecha sin evidencia).
 
-Reglas: no uses conocimiento externo ni supongas; si la evidencia no lo dice, no lo des por cumplido. \
+Reglas: lee TODAS las evidencias de cada requisito antes de decidir y no declares una brecha si alguna de ellas lo cubre; no uses conocimiento externo ni supongas; si la evidencia no lo dice, no lo des por cumplido. \
 Si dudas entre "cumple" y "parcial", elige "parcial". Devuelve un elemento por cada requisito."""
 
 

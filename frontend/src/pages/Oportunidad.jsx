@@ -1,0 +1,55 @@
+import { Link, useNavigate, useParams } from "react-router-dom";
+import { api } from "../api.js";
+import { useAction, useFetch } from "../hooks.js";
+import { ErrorBanner, Loading } from "../components/Feedback.jsx";
+
+export default function Oportunidad() {
+  const { id } = useParams();
+  const navigate = useNavigate();
+  const opp = useFetch(() => api.getOpportunity(id), [id]);
+  const docs = useFetch(() => api.listDocuments(id), [id]);
+  const action = useAction();
+
+  async function onFile(e) {
+    const file = e.target.files[0];
+    e.target.value = "";
+    if (!file) return;
+    const doc = await action.run(() => api.uploadDocument(id, file));
+    if (doc) navigate(`/documentos/${doc.id}`);
+  }
+
+  if (opp.loading) return <Loading />;
+  if (opp.error) return <ErrorBanner error={opp.error} />;
+
+  return (
+    <>
+      <p>
+        <Link to="/">← Oportunidades</Link>
+      </p>
+      <h1>{opp.data.name}</h1>
+      {opp.data.client && <p className="muted">Cliente: {opp.data.client}</p>}
+
+      <h2>Pliegos y documentos</h2>
+      <div className="card">
+        <label>
+          Subir un pliego (PDF, Word, Excel o PowerPoint)
+          <input type="file" accept="application/pdf,.pdf" onChange={onFile} disabled={action.busy} />
+        </label>
+        {action.busy && <Loading text="Subiendo y leyendo el documento…" />}
+      </div>
+      <ErrorBanner error={action.error} />
+      <ErrorBanner error={docs.error} />
+      {docs.data && docs.data.length === 0 && <p className="muted">Todavía no hay documentos.</p>}
+      {docs.data && docs.data.length > 0 && (
+        <ul className="list">
+          {docs.data.map((d) => (
+            <li key={d.id}>
+              <Link to={`/documentos/${d.id}`}>{d.filename}</Link>
+              <span className="muted"> · {d.page_count} páginas</span>
+            </li>
+          ))}
+        </ul>
+      )}
+    </>
+  );
+}
