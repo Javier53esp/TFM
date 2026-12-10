@@ -130,7 +130,7 @@ La primera vez tarda varios minutos (descarga e instala todo). Después abre <ht
 - Sin `--profile app`, `docker compose up -d` sigue arrancando solo la base de datos, para trabajar en desarrollo con `uvicorn` y `npm run dev`.
 - En este modo solo se expone la web; el backend es accesible únicamente a través de ella (`/api`).
 - El modelo de embeddings (~220 MB) se descarga la primera vez que se sube un documento de conocimiento y queda guardado en un volumen.
-- No lo uses a la vez que el backend de desarrollo si compartís el puerto 8000: en modo Docker no se publica ese puerto, así que no hay conflicto.
+- El backend de Docker no publica el puerto 8000, así que no choca con `uvicorn` si lo tienes abierto; pero ambos usarían la misma base de datos, así que conviene tener solo uno en marcha.
 - Tras cambiar el código: `docker compose --profile app up -d --build`.
 
 ### Usuarios y roles (fase 6)
