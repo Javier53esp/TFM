@@ -1,3 +1,5 @@
+import Accordion from "../components/Accordion.jsx";
+import Icon from "../components/Icon.jsx";
 import { useState } from "react";
 import { api } from "../api.js";
 import { useAction, useFetch } from "../hooks.js";
@@ -71,7 +73,7 @@ export default function Conocimiento() {
           </select>
         </label>
         <button className="usa-button" type="submit" disabled={upload.busy || !file}>
-          Subir
+          <Icon name="file_upload" size={2} /> Subir
         </button>
       </form>
       {upload.busy && <Loading text="Subiendo y calculando vectores (la primera vez descarga el modelo, puede tardar)…" />}
@@ -83,6 +85,7 @@ export default function Conocimiento() {
       {docs.loading && <Loading />}
       {docs.data && docs.data.length === 0 && <p className="muted">Aún no hay documentos de conocimiento.</p>}
       {docs.data && docs.data.length > 0 && (
+        <Accordion title={<><Icon name="folder" size={2} /> Documentos de conocimiento ({docs.data.length})</>} headingLevel={3} defaultOpen>
         <ul className="list">
           {docs.data.map((d) => (
             <li key={d.id} className="list-row">
@@ -94,11 +97,12 @@ export default function Conocimiento() {
                 </span>
               </span>
               <button className="usa-button usa-button--unstyled" onClick={() => del(d)} disabled={remove.busy}>
-                Borrar
+                <Icon name="delete" size={2} /> Borrar
               </button>
             </li>
           ))}
         </ul>
+        </Accordion>
       )}
 
       <h2>Búsqueda por significado</h2>
@@ -108,7 +112,7 @@ export default function Conocimiento() {
           <input className="usa-input" value={query} onChange={(e) => setQuery(e.target.value)} minLength={2} required placeholder="p. ej. experiencia en gestión documental" />
         </label>
         <button className="usa-button" type="submit" disabled={search.busy || query.trim().length < 2}>
-          Buscar
+          <Icon name="search" size={2} /> Buscar
         </button>
       </form>
       {search.busy && <Loading text="Buscando…" />}

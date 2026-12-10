@@ -46,7 +46,7 @@ La interfaz sigue el [U.S. Web Design System (USWDS)](https://designsystem.digit
 - **Variables centralizadas** en `frontend/src/styles.css` (bloque `:root`): colores, tipografía (Source Sans Pro, la de USWDS), espaciado y estados. Las pantallas nuevas deben usar solo esas variables.
 - **Modo claro y oscuro** con un botón en la cabecera (`data-theme` en `<html>`, se recuerda en `localStorage` y respeta la preferencia del sistema). USWDS no trae modo oscuro oficial: el oscuro es propio, sobrescribe las variables y todos los pares de color comprobados superan el contraste AA (4,5:1).
 - **Acordeón** (`components/Accordion.jsx`) con el marcado y las clases oficiales; el JS oficial manipula el DOM y choca con React, así que el comportamiento se hace en React (`aria-expanded`, `hidden`; teclado: Tab, Intro, Espacio).
-- **Identidad**: empresa ficticia «Nordhaven Soluciones» con logo inventado en SVG (`components/Logo.jsx`). No se usa el banner ni el sello del Gobierno de EE. UU.
+- **Identidad**: empresa ficticia «FICTICIA» con logo inventado en SVG (`components/Logo.jsx`). No se usa el banner ni el sello del Gobierno de EE. UU.
 - **Responsive**: móvil (< 40 em), tablet y escritorio; botones a ancho completo en móvil.
 
 ## Seguridad

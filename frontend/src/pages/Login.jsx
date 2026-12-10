@@ -21,7 +21,7 @@ export default function Login() {
       <div className="login-toggle"><ThemeToggle /></div>
       <div className="login-brand">
         <Logo size={48} />
-        <h1>Nordhaven · Ofertas comerciales</h1>
+        <h1>FICTICIA · Ofertas comerciales</h1>
       </div>
       <form className="card form" onSubmit={submit}>
         <h2>Iniciar sesión</h2>

@@ -1,3 +1,4 @@
+import Icon from "../components/Icon.jsx";
 import Accordion from "../components/Accordion.jsx";
 import { useState } from "react";
 import { Link, useParams } from "react-router-dom";
@@ -149,7 +150,7 @@ export default function Documento() {
           </label>
           <span className="muted">Mostrando {visible.length} de {requirements.length}</span>
           <button className="usa-button usa-button--outline" disabled={action.busy} onClick={() => action.run(() => api.downloadExport(id))}>
-            Descargar Excel
+            <Icon name="file_download" size={2} /> Descargar Excel
           </button>
         </div>
       )}
