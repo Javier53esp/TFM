@@ -24,6 +24,7 @@ flowchart LR
 3. **Contraste:** para cada requisito se calcula su embedding, se recuperan los 8 fragmentos más parecidos y el LLM recibe **solo esos fragmentos**, en tandas de 10 requisitos. Devuelve cumple, parcial o brecha, una justificación y los ids de las evidencias en que se basa.
 4. **Validación:** las citas a fragmentos que no se le dieron se descartan, y un cumple o parcial sin evidencia válida se fuerza a brecha. Los requisitos que la IA no devuelve quedan «sin evaluar».
 5. **Revisión humana:** una persona acepta o rechaza requisitos y puede corregir cualquier veredicto, que queda marcado.
+6. **Mejoras de la oferta:** para los requisitos en brecha o parcial, el LLM recibe el requisito, el veredicto, la justificación y las evidencias ya citadas, y propone acción, riesgo y un borrador de texto. Una segunda llamada hace la revisión global (resumen, incoherencias, diferenciales). Las propuestas se descartan si el contraste se repite y son editables por una persona.
 
 ## Decisiones de diseño
 
@@ -51,6 +52,7 @@ flowchart LR
 - **Sin OCR:** los PDF escaneados (imagen) no se pueden leer.
 - **Resultados no deterministas:** dos ejecuciones pueden diferir en requisitos límite.
 - **Recuperación limitada:** el modelo de embeddings lee unos 128 tokens, por lo que los fragmentos son cortos y puede perderse contexto entre fragmentos; mejorar la recuperación (más fragmentos, reordenación, búsqueda mixta con palabras clave) es una vía de mejora.
+- **Los textos de la oferta generados por IA no se verifican automáticamente:** la regla de no inventar capacidades está en el prompt y no hay una comprobación por código como la de las citas; por eso se presentan como borradores y hay que revisarlos.
 - **Sin medición formal de calidad:** hasta ahora la calidad se ha valorado a ojo (ver abajo). Falta una comparación sistemática con una referencia hecha por una persona (precisión y cobertura de la extracción; concordancia del contraste).
 - **Tablas:** se crean al arrancar (`create_all`), sin migraciones; un cambio de esquema exige recrearlas.
 - **Sesión:** el token se guarda en el navegador (`localStorage`) y el bloqueo de intentos está en memoria del proceso. En producción convendría HTTPS (proxy inverso), cookies `HttpOnly` y un almacén compartido para los intentos.
@@ -66,5 +68,4 @@ flowchart LR
 1. Medición de calidad con una referencia humana (extracción y contraste), comparando modelos.
 2. Histórico de ofertas por cliente.
 3. Viabilidad económica (costes, márgenes, escenarios).
-4. Propuesta de mejoras de la oferta con IA.
-5. Endurecimiento para producción (HTTPS, migraciones, cookies seguras, OCR opcional).
+4. Endurecimiento para producción (HTTPS, migraciones, cookies seguras, OCR opcional).

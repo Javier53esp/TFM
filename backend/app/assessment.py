@@ -80,6 +80,8 @@ def assess_document_requirements(
     by_id = {r.id: r for r in requirements}
     for req in requirements:  # solo se borra lo anterior si la IA ha respondido
         req.assessment = None
+        req.recommendation = None  # las mejoras propuestas dependían del contraste anterior
+    doc.review = None
     db.flush()  # que se borre lo anterior antes de insertar lo nuevo (clave única)
     for res in results:
         by_id[res.requirement_id].assessment = models.RequirementAssessment(

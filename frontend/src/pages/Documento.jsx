@@ -6,6 +6,14 @@ import { ErrorBanner, Loading } from "../components/Feedback.jsx";
 import StatusChip, { STATUS_OPTIONS, statusText } from "../components/StatusChip.jsx";
 import SummaryBar from "../components/SummaryBar.jsx";
 
+const KIND = {
+  aportar_evidencia: "Aportar evidencia",
+  comprometer_en_oferta: "Comprometerse en la oferta",
+  alianza_o_subcontratacion: "Alianza o subcontratación",
+  incorporar_recurso: "Incorporar un recurso",
+  riesgo_sin_solucion: "Riesgo sin solución clara",
+};
+
 const CATEGORY = {
   tecnico: "Técnico",
   economico: "Económico",
@@ -24,6 +32,7 @@ export default function Documento() {
   const reqs = useFetch(() => api.listRequirements(id), [id]);
   const assessments = useFetch(() => api.listAssessments(id), [id]);
   const summary = useFetch(() => api.assessmentSummary(id), [id]);
+  const improvements = useFetch(() => api.getImprovements(id), [id]);
   const action = useAction();
   const [statusFilter, setStatusFilter] = useState("todos");
   const [onlyMandatory, setOnlyMandatory] = useState(false);
@@ -33,6 +42,8 @@ export default function Documento() {
     (assessments.data ?? []).filter((r) => r.assessment).map((r) => [r.requirement.id, r.assessment])
   );
   const hasAssessments = assessmentByReq.size > 0;
+  const recByReq = new Map((improvements.data?.recommendations ?? []).map((r) => [r.requirement_id, r]));
+  const hasImprovements = Boolean(improvements.data?.review);
   const active = requirements.filter((r) => r.review_status !== "rejected");
 
   function statusOf(r) {
@@ -47,6 +58,7 @@ export default function Documento() {
     reqs.reload();
     assessments.reload();
     summary.reload();
+    improvements.reload();
   }
 
   async function extract() {
@@ -58,6 +70,15 @@ export default function Documento() {
   async function assess() {
     if (hasAssessments && !window.confirm("Ya hay un contraste. Se repetirá y se perderán tus correcciones. ¿Continuar?")) return;
     if (await action.run(() => api.assessRequirements(id, hasAssessments))) reloadAll();
+  }
+
+  async function improve() {
+    if (hasImprovements && !window.confirm("Ya hay una propuesta de mejoras. Se repetirá y se perderán tus ediciones. ¿Continuar?")) return;
+    if (await action.run(() => api.proposeImprovements(id, hasImprovements))) improvements.reload();
+  }
+
+  async function editRecommendation(recId, data) {
+    if (await action.run(() => api.updateRecommendation(recId, data))) improvements.reload();
   }
 
   async function review(reqId, review_status) {
@@ -88,12 +109,16 @@ export default function Documento() {
         <button onClick={assess} disabled={action.busy || active.length === 0}>
           {hasAssessments ? "Repetir contraste" : "Contrastar con el conocimiento"}
         </button>
+        <button onClick={improve} disabled={action.busy || !hasAssessments}>
+          {hasImprovements ? "Repetir propuesta de mejoras" : "Proponer mejoras de la oferta"}
+        </button>
         {action.busy && <Loading text="Trabajando con la IA… puede tardar un minuto." />}
       </div>
       <ErrorBanner error={action.error} />
       <ErrorBanner error={reqs.error} />
 
       <SummaryBar summary={summary.data} />
+      {improvements.data?.review && <ReviewCard review={improvements.data.review} />}
 
       <h2>Requisitos ({requirements.length})</h2>
       {reqs.loading && <Loading />}
@@ -133,6 +158,8 @@ export default function Documento() {
             key={r.id}
             req={r}
             assessment={assessmentByReq.get(r.id)}
+            recommendation={recByReq.get(r.id)}
+            onEditRecommendation={editRecommendation}
             disabled={action.busy}
             onReview={review}
             onStatus={changeStatus}
@@ -143,7 +170,80 @@ export default function Documento() {
   );
 }
 
-function RequirementItem({ req, assessment, disabled, onReview, onStatus }) {
+function ReviewCard({ review }) {
+  return (
+    <section className="card review" aria-label="Revisión global de la oferta">
+      <h2>Revisión global de la oferta</h2>
+      <p className="muted">Borrador generado por IA: revísalo antes de usarlo.</p>
+      <p>{review.summary}</p>
+      {review.inconsistencies.length > 0 && (
+        <>
+          <h3>Posibles incoherencias</h3>
+          <ul>{review.inconsistencies.map((t, i) => <li key={i}>{t}</li>)}</ul>
+        </>
+      )}
+      {review.differentials.length > 0 && (
+        <>
+          <h3>Posibles elementos diferenciales</h3>
+          <ul>{review.differentials.map((t, i) => <li key={i}>{t}</li>)}</ul>
+        </>
+      )}
+    </section>
+  );
+}
+
+function Recommendation({ rec, disabled, onEdit }) {
+  const [editing, setEditing] = useState(false);
+  const [action, setAction] = useState(rec.action);
+  const [offerText, setOfferText] = useState(rec.offer_text);
+
+  async function save() {
+    await onEdit(rec.id, { action, offer_text: offerText });
+    setEditing(false);
+  }
+
+  return (
+    <div className="recommendation">
+      <div className="assessment-head">
+        <strong>Mejora propuesta</strong>
+        <span className="tag">{KIND[rec.kind] ?? rec.kind}</span>
+        <span className={`tag ${rec.risk === "alto" ? "tag-bad" : rec.risk === "medio" ? "tag-warn" : ""}`}>
+          Riesgo {rec.risk}
+        </span>
+        {rec.human_modified && <span className="tag">Editada por una persona</span>}
+      </div>
+      {editing ? (
+        <>
+          <label className="block">
+            Acción recomendada
+            <textarea rows={3} value={action} onChange={(e) => setAction(e.target.value)} />
+          </label>
+          <label className="block">
+            Borrador de texto para la oferta
+            <textarea rows={6} value={offerText} onChange={(e) => setOfferText(e.target.value)} />
+          </label>
+          <div className="req-actions">
+            <button disabled={disabled} onClick={save}>Guardar</button>
+            <button className="link" onClick={() => setEditing(false)}>Cancelar</button>
+          </div>
+        </>
+      ) : (
+        <>
+          <p>{rec.action}</p>
+          {rec.offer_text && (
+            <details>
+              <summary>Borrador de texto para la oferta</summary>
+              <blockquote>{rec.offer_text}</blockquote>
+            </details>
+          )}
+          <button className="link dark" disabled={disabled} onClick={() => setEditing(true)}>Editar</button>
+        </>
+      )}
+    </div>
+  );
+}
+
+function RequirementItem({ req, assessment, recommendation, onEditRecommendation, disabled, onReview, onStatus }) {
   const rejected = req.review_status === "rejected";
   return (
     <li className={`card req ${rejected ? "req-rejected" : ""}`}>
@@ -213,6 +313,7 @@ function RequirementItem({ req, assessment, disabled, onReview, onStatus }) {
           ) : (
             <p className="muted">Sin evidencias en el conocimiento corporativo.</p>
           )}
+          {recommendation && <Recommendation rec={recommendation} disabled={disabled} onEdit={onEditRecommendation} />}
         </div>
       )}
     </li>

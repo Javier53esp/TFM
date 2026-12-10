@@ -47,6 +47,9 @@ class Document(Base):
         cascade="all, delete-orphan",
         order_by="Requirement.id",
     )
+    review: Mapped["OfferReview | None"] = relationship(
+        back_populates="document", cascade="all, delete-orphan", uselist=False
+    )
 
 
 class Requirement(Base):
@@ -69,6 +72,9 @@ class Requirement(Base):
 
     document: Mapped[Document] = relationship(back_populates="requirements")
     assessment: Mapped["RequirementAssessment | None"] = relationship(
+        back_populates="requirement", cascade="all, delete-orphan", uselist=False
+    )
+    recommendation: Mapped["RequirementRecommendation | None"] = relationship(
         back_populates="requirement", cascade="all, delete-orphan", uselist=False
     )
 
@@ -123,6 +129,38 @@ class RequirementAssessment(Base):
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now)
 
     requirement: Mapped[Requirement] = relationship(back_populates="assessment")
+
+
+class RequirementRecommendation(Base):
+    """Propuesta de mejora de la IA para un requisito en brecha o parcial (siempre revisable)."""
+
+    __tablename__ = "requirement_recommendations"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    requirement_id: Mapped[int] = mapped_column(ForeignKey("requirements.id"), unique=True)
+    kind: Mapped[str] = mapped_column(String(30))
+    risk: Mapped[str] = mapped_column(String(10))  # alto | medio | bajo
+    action: Mapped[str] = mapped_column(Text, default="")
+    offer_text: Mapped[str] = mapped_column(Text, default="")
+    human_modified: Mapped[bool] = mapped_column(Boolean, default=False)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now)
+
+    requirement: Mapped[Requirement] = relationship(back_populates="recommendation")
+
+
+class OfferReview(Base):
+    """Visión global de la oferta: resumen, incoherencias y posibles elementos diferenciales."""
+
+    __tablename__ = "offer_reviews"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    document_id: Mapped[int] = mapped_column(ForeignKey("documents.id"), unique=True)
+    summary: Mapped[str] = mapped_column(Text, default="")
+    inconsistencies = mapped_column(JSON, default=list)
+    differentials = mapped_column(JSON, default=list)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now)
+
+    document: Mapped[Document] = relationship(back_populates="review")
 
 
 class User(Base):

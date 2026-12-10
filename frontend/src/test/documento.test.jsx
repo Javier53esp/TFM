@@ -12,7 +12,7 @@ const assessment = (over) => ({ id: 10, status: "cumple", justification: "Tiene 
 const summary = (over) => ({ total: 2, cumple: 1, parcial: 0, brecha: 1, sin_evaluar: 0, brechas_obligatorias: 1, ...over });
 
 function setup(routes) {
-  return mockBackend({ "GET /documents/1": doc, "GET /documents/1/requirements": [], "GET /documents/1/assessments": [], "GET /documents/1/assessment-summary": summary({ total: 0, cumple: 0, brecha: 0, brechas_obligatorias: 0 }), ...routes });
+  return mockBackend({ "GET /documents/1": doc, "GET /documents/1/requirements": [], "GET /documents/1/assessments": [], "GET /documents/1/assessment-summary": summary({ total: 0, cumple: 0, brecha: 0, brechas_obligatorias: 0 }), "GET /documents/1/improvements": { review: null, recommendations: [] }, ...routes });
 }
 
 describe("pantalla de documento", () => {
@@ -111,5 +111,47 @@ describe("pantalla de documento", () => {
     expect(screen.getByText(/Mostrando 1 de 2/)).toBeInTheDocument();
 
     expect(screen.getByRole("button", { name: /Descargar Excel/ })).toBeEnabled();
+  });
+
+  it("propone mejoras, las muestra junto al requisito y permite editarlas", async () => {
+    let proposed = false;
+    const rec = { id: 5, requirement_id: 2, kind: "alianza_o_subcontratacion", risk: "alto", action: "Subcontratar el OCR a un socio.", offer_text: "Texto [COMPLETAR: socio].", human_modified: false };
+    const review = { summary: "Viable con riesgos.", inconsistencies: ["RT-05 y RT-06 se contradicen"], differentials: ["Certificaciones vigentes"] };
+    const r1 = req();
+    const r2 = req({ id: 2, code: "RT-09", text: "OCR de documentos" });
+    const { calls } = setup({
+      "GET /documents/1/requirements": [r1, r2],
+      "GET /documents/1/assessments": [
+        { requirement: r1, assessment: assessment() },
+        { requirement: r2, assessment: assessment({ id: 11, status: "brecha", justification: "No hay OCR.", evidence: [] }) },
+      ],
+      "GET /documents/1/assessment-summary": summary(),
+      "POST /documents/1/improvements": () => { proposed = true; return { review, recommendations: [rec] }; },
+      "GET /documents/1/improvements": () => (proposed ? { review, recommendations: [rec] } : { review: null, recommendations: [] }),
+      "PATCH /recommendations/5": () => ({ ...rec, action: "Acción nueva", human_modified: true }),
+    });
+    renderAt("/documentos/1", <Documento />, "/documentos/:id");
+
+    await userEvent.click(await screen.findByRole("button", { name: /Proponer mejoras de la oferta/ }));
+    expect(await screen.findByText("Viable con riesgos.")).toBeInTheDocument();
+    expect(screen.getByText("RT-05 y RT-06 se contradicen")).toBeInTheDocument();
+    expect(screen.getByText("Certificaciones vigentes")).toBeInTheDocument();
+    expect(screen.getByText("Subcontratar el OCR a un socio.")).toBeInTheDocument();
+    expect(screen.getByText("Riesgo alto")).toBeInTheDocument();
+    expect(calls.some((c) => c.method === "POST" && c.path.includes("improvements?replace=false"))).toBe(true);
+
+    await userEvent.click(screen.getByRole("button", { name: "Editar" }));
+    const box = screen.getByLabelText("Acción recomendada");
+    await userEvent.clear(box);
+    await userEvent.type(box, "Acción nueva");
+    await userEvent.click(screen.getByRole("button", { name: "Guardar" }));
+    await waitFor(() => expect(calls.some((c) => c.method === "PATCH" && c.path === "/recommendations/5")).toBe(true));
+    expect(JSON.parse(calls.find((c) => c.method === "PATCH").body)).toEqual({ action: "Acción nueva", offer_text: "Texto [COMPLETAR: socio]." });
+  });
+
+  it("no ofrece proponer mejoras hasta que haya contraste", async () => {
+    setup({ "GET /documents/1/requirements": [req()] });
+    renderAt("/documentos/1", <Documento />, "/documentos/:id");
+    expect(await screen.findByRole("button", { name: /Proponer mejoras de la oferta/ })).toBeDisabled();
   });
 });
