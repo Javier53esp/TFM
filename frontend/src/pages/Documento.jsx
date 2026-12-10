@@ -13,6 +13,7 @@ const CATEGORY = {
   equipo: "Equipo",
   entregable: "Entregable",
   plazo: "Plazo",
+  informativo: "Informativo (no se contrasta)",
   criterio_valoracion: "Criterio de valoración",
   otro: "Otro",
 };

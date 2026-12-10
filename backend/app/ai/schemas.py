@@ -9,6 +9,7 @@ Category = Literal[
     "equipo",
     "entregable",
     "plazo",
+    "informativo",
     "criterio_valoracion",
     "otro",
 ]

@@ -59,7 +59,7 @@ def test_assessment_end_to_end(client, pdf_bytes, use_llm):
 
     r = client.post(f"/documents/{doc_id}/assess-requirements")
     assert r.status_code == 201
-    assert r.json() == {"total": 2, "cumple": 1, "parcial": 0, "brecha": 1, "sin_evaluar": 0, "brechas_obligatorias": 1}
+    assert r.json() == {"total": 2, "cumple": 1, "parcial": 0, "brecha": 1, "sin_evaluar": 0, "brechas_obligatorias": 1, "informativos": 0}
 
     rows = client.get(f"/documents/{doc_id}/assessments").json()
     iso = next(x for x in rows if x["requirement"]["code"] == "RT-05")
@@ -169,4 +169,24 @@ def test_reextracting_requirements_removes_their_assessments(client, pdf_bytes, 
     client.post(f"/documents/{doc_id}/assess-requirements")
     use_llm(FakeLLM(result=ExtractionResult(requirements=[_req("Nuevo requisito")])))
     assert client.post(f"/documents/{doc_id}/extract-requirements?replace=true").status_code == 201
-    assert client.get(f"/documents/{doc_id}/assessment-summary").json() == {"total": 1, "cumple": 0, "parcial": 0, "brecha": 0, "sin_evaluar": 1, "brechas_obligatorias": 0}
+    assert client.get(f"/documents/{doc_id}/assessment-summary").json() == {"total": 1, "cumple": 0, "parcial": 0, "brecha": 0, "sin_evaluar": 1, "brechas_obligatorias": 0, "informativos": 0}
+
+
+def test_informative_requirements_are_not_assessed(client, pdf_bytes, use_llm):
+    info = ExtractedRequirement(
+        code=None, text="Presupuesto base 90.000 euros", category="informativo", mandatory=True, source_quote="El pliego exige"
+    )
+    doc_id = _setup(client, use_llm, pdf_bytes, [_req("Certificación ISO 27001 en vigor"), info])
+    fake = use_llm(_smart_llm(decide_by_keyword))
+
+    summary = client.post(f"/documents/{doc_id}/assess-requirements").json()
+    assert summary["total"] == 1 and summary["informativos"] == 1
+    assert summary["cumple"] == 1 and summary["sin_evaluar"] == 0
+    assert "Presupuesto" not in fake.messages.calls[0]["messages"][0]["content"]
+
+
+def test_duplicate_codes_get_letter_suffix():
+    from app.ai.extractor import unique_codes
+
+    reqs = [_req("a", code="RT-05"), _req("b", code="RT-05"), _req("c", code="RT-06"), _req("d")]
+    assert [r.code for r in unique_codes(reqs)] == ["RT-05a", "RT-05b", "RT-06", None]

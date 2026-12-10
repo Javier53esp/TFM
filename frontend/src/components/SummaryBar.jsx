@@ -18,7 +18,10 @@ export default function SummaryBar({ summary }) {
             <StatusChip status={p} /> <strong>{summary[p]}</strong>
           </span>
         ))}
-        <span className="muted">de {summary.total} requisitos</span>
+        <span className="muted">
+          de {summary.total} requisitos evaluables
+          {summary.informativos > 0 && ` (+${summary.informativos} informativos, no se contrastan)`}
+        </span>
       </div>
       {summary.brechas_obligatorias > 0 && (
         <p className="warn-text">
