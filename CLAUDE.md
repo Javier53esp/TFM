@@ -48,7 +48,7 @@ frontend/src/test/ Vitest + Testing Library
 
 ## Estado (actualizar al cerrar cada bloque)
 
-Hecho: rediseño visual (USWDS, modo claro/oscuro, responsive; ver docs/arquitectura.md); autenticación y roles; oportunidades y pliegos; extracción de requisitos con citas verificadas; conocimiento corporativo con búsqueda semántica local; contraste requisito a requisito con revisión humana; filtros y exportación a Excel; propuesta de mejoras de la oferta (5.7); Docker completo; documentación.
+Hecho: página de Instrucciones (actualizarla al añadir funciones); rediseño visual (USWDS, modo claro/oscuro, responsive; ver docs/arquitectura.md); autenticación y roles; oportunidades y pliegos; extracción de requisitos con citas verificadas; conocimiento corporativo con búsqueda semántica local; contraste requisito a requisito con revisión humana; filtros y exportación a Excel; propuesta de mejoras de la oferta (5.7); Docker completo; documentación.
 
 Pendiente, por orden:
 1. **Histórico de ofertas por cliente** (README 5.4).

@@ -3,6 +3,7 @@ import Oportunidades from "./pages/Oportunidades.jsx";
 import Oportunidad from "./pages/Oportunidad.jsx";
 import Documento from "./pages/Documento.jsx";
 import Conocimiento from "./pages/Conocimiento.jsx";
+import Instrucciones from "./pages/Instrucciones.jsx";
 import Login from "./pages/Login.jsx";
 import Usuarios from "./pages/Usuarios.jsx";
 import { Loading } from "./components/Feedback.jsx";
@@ -30,6 +31,9 @@ export default function App() {
             <NavLink to="/conocimiento">
               <Icon name="local_library" size={2} /> Conocimiento corporativo
             </NavLink>
+            <NavLink to="/instrucciones">
+              <Icon name="help" size={2} /> Instrucciones
+            </NavLink>
             {user.role === "admin" && (
               <NavLink to="/usuarios">
                 <Icon name="people" size={2} /> Usuarios
@@ -53,6 +57,7 @@ export default function App() {
           <Route path="/oportunidades/:id" element={<Oportunidad />} />
           <Route path="/documentos/:id" element={<Documento />} />
           <Route path="/conocimiento" element={<Conocimiento />} />
+          <Route path="/instrucciones" element={<Instrucciones />} />
           {user.role === "admin" && <Route path="/usuarios" element={<Usuarios />} />}
           <Route path="*" element={<p>Página no encontrada. <Link to="/">Volver al inicio</Link></p>} />
         </Routes>

@@ -235,3 +235,13 @@ blockquote { margin: 0.4rem 0; padding: 0.4rem 0.8rem; border-left: 4px solid va
 
 .usa-accordion__content .list { max-width: none; }
 .usa-accordion__content.usa-prose > * { max-width: none; }
+
+/* Página de instrucciones */
+.usa-process-list { margin: var(--space-2) 0; }
+.usa-process-list__item { color: var(--text); }
+.usa-process-list__item::before { background-color: var(--card); color: var(--text); border-color: var(--text); }
+.usa-process-list__item::after { background-color: var(--line); }
+.usa-process-list__heading { color: var(--text); font-family: var(--font); }
+.usa-process-list__item p { max-width: 46rem; }
+code { font-size: 0.9em; background: var(--none-bg); color: var(--none); padding: 0.05rem 0.3rem; border-radius: var(--radius); }
+@media (max-width: 80em) { .theme-toggle-label { display: none; } }
