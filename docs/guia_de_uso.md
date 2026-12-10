@@ -67,6 +67,10 @@ Todo esto está en la página de la oportunidad, debajo de los pliegos. Aquí **
 - Una brecha puede significar dos cosas: la empresa no lo hace, **o** no está documentado en el conocimiento cargado. Si crees que se cumple, la solución suele ser subir el documento que lo demuestra y repetir el contraste.
 - La IA no es determinista: dos ejecuciones pueden diferir en algún requisito límite. Por eso la última palabra es siempre de una persona.
 
+## 5 bis. Medir la calidad de la IA (opcional, desde la consola)
+
+No es una pantalla de la aplicación: es una herramienta para comprobar cuánto acierta la IA. Se crea una **referencia hecha por una persona** (los requisitos de un pliego y el veredicto que daría una persona frente al conocimiento de la empresa) y se compara con lo que devuelve la IA: cobertura y precisión de la extracción, y concordancia (con el índice kappa) del contraste. Los pasos y el formato están en [data/evaluacion/README.md](../data/evaluacion/README.md). Cuesta llamadas a la API, como cualquier extracción o contraste.
+
 ## 6. Cuánto cuesta
 
 Cada extracción y cada contraste hacen llamadas a la API de Anthropic, que se facturan por uso. Con el modelo por defecto, un pliego de decenas de requisitos tarda del orden de uno o dos minutos. El gasto real se consulta en la consola de Anthropic (apartado de uso). Los embeddings se calculan en local y no cuestan nada.

@@ -51,5 +51,5 @@ frontend/src/test/ Vitest + Testing Library
 Hecho: página de Instrucciones (actualizarla al añadir funciones); rediseño visual (USWDS, modo claro/oscuro, responsive; ver docs/arquitectura.md); autenticación y roles; oportunidades y pliegos; extracción de requisitos con citas verificadas; conocimiento corporativo con búsqueda semántica local; contraste requisito a requisito con revisión humana; filtros y exportación a Excel; propuesta de mejoras de la oferta (5.7); histórico de ofertas por cliente (5.4); viabilidad económica (5.5); Docker completo; documentación.
 
 Pendiente, por orden:
-1. **Medición formal de calidad de la IA** con una referencia hecha por una persona (extracción: cobertura y precisión; contraste: concordancia). Ver los límites en `docs/arquitectura.md`.
+1. **Medición formal de calidad de la IA**: la herramienta (`python -m app.ai.evaluate`) está hecha; falta que la persona revise las referencias de los pliegos de `data/demo/pliegos` (3 a 5) y ejecute la medición con la IA real. Ver `data/evaluacion/README.md` y los límites en `docs/arquitectura.md`.
 2. Capturas de pantalla para la guía, y una base de datos limpia con solo el corpus de demostración para la entrega.
