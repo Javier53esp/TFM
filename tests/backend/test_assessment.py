@@ -190,3 +190,34 @@ def test_duplicate_codes_get_letter_suffix():
 
     reqs = [_req("a", code="RT-05"), _req("b", code="RT-05"), _req("c", code="RT-06"), _req("d")]
     assert [r.code for r in unique_codes(reqs)] == ["RT-05a", "RT-05b", "RT-06", None]
+
+
+def test_export_to_excel(client, pdf_bytes, use_llm):
+    from io import BytesIO
+
+    from openpyxl import load_workbook
+
+    info = ExtractedRequirement(
+        code=None, text="Presupuesto base 90.000 euros", category="informativo", mandatory=True, source_quote="El pliego exige"
+    )
+    doc_id = _setup(client, use_llm, pdf_bytes, [_req("Certificación ISO 27001 en vigor", code="RT-05"), _req("OCR"), info])
+    use_llm(_smart_llm(decide_by_keyword))
+    client.post(f"/documents/{doc_id}/assess-requirements")
+
+    r = client.get(f"/documents/{doc_id}/export.xlsx")
+    assert r.status_code == 200
+    assert "spreadsheetml" in r.headers["content-type"] and "attachment" in r.headers["content-disposition"]
+    rows = list(load_workbook(BytesIO(r.content)).active.iter_rows(values_only=True))
+    assert rows[0][0] == "Código" and len(rows) == 4
+    estados = {row[3]: row[4] for row in rows[1:]}
+    assert estados["Certificación ISO 27001 en vigor"] == "Cumple"
+    assert estados["OCR"] == "Brecha"
+    assert estados["Presupuesto base 90.000 euros"] == "Informativo"
+    assert "iso.md" in rows[1][6]
+
+
+def test_export_needs_requirements(client, pdf_bytes):
+    opp = client.post("/opportunities", json={"name": "P"}).json()["id"]
+    doc_id = client.post(f"/opportunities/{opp}/documents", files={"file": ("p.pdf", pdf_bytes(PLIEGO), "application/pdf")}).json()["id"]
+    assert client.get(f"/documents/{doc_id}/export.xlsx").status_code == 409
+    assert client.get("/documents/999/export.xlsx").status_code == 404

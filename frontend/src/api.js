@@ -59,6 +59,7 @@ export const api = {
   assessRequirements: (docId, replace = false) =>
     request(`/documents/${docId}/assess-requirements?replace=${replace}`, { method: "POST" }),
   listAssessments: (docId) => request(`/documents/${docId}/assessments`),
+  exportUrl: (docId) => `${BASE}/documents/${docId}/export.xlsx`,
   assessmentSummary: (docId) => request(`/documents/${docId}/assessment-summary`),
   updateAssessment: (id, data) => request(`/assessments/${id}`, json("PATCH", data)),
 
