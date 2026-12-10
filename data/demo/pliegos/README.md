@@ -12,4 +12,4 @@ Pliegos de prescripciones técnicas de contratos públicos de TI, descargados de
 
 Todos tienen texto seleccionable (no son escaneados). Son documentos públicos; no añadir aquí documentación interna ni confidencial.
 
-Pendiente: marcar a mano los requisitos de cada pliego (archivo de referencia) para evaluar la extracción.
+Pendiente: marcar a mano los requisitos de cada pliego (archivo de referencia) para evaluar la extracción. La herramienta y el formato están en [`data/evaluacion/`](../../evaluacion/README.md).
