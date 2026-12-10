@@ -36,6 +36,14 @@ Un documento ambiguo o desactualizado empeora los resultados: la IA solo puede b
 6. **Corrige** lo que no te convenza con «Cambiar a»: el requisito queda marcado como corregido por una persona. Si repites el contraste, se pierden esas correcciones (te avisa antes).
 7. **Filtra** por estado o por obligatorios y **descarga el Excel** para trabajar o compartir el resultado.
 
+### Mejorar la oferta
+
+Con el contraste hecho, pulsa **Proponer mejoras de la oferta**. La IA añade:
+- Bajo cada requisito en **brecha** o **parcial**, una **mejora propuesta**: el tipo (aportar evidencia, comprometerse en la oferta, alianza o subcontratación, incorporar un recurso, o riesgo sin solución clara), el **riesgo**, la acción concreta y un **borrador de texto** para la oferta. Puedes editarlo con **Editar**.
+- Una **revisión global** con el resumen de viabilidad, posibles incoherencias y posibles elementos diferenciales.
+
+Son borradores: donde falta información verás `[COMPLETAR: ...]`, y lo que la empresa aún no tiene se presenta como algo por hacer. Revísalos siempre antes de usarlos. Si repites el contraste, la propuesta anterior se borra, porque dependía de él. El Excel incluye estas columnas y una hoja «Revisión global».
+
 ## 4. Cómo interpretar el resultado
 
 - La barra de resumen cuenta solo los requisitos evaluables (sin rechazados ni informativos) y avisa de cuántas brechas son en requisitos **obligatorios**: son las que importan antes de decidir si se presenta una oferta.

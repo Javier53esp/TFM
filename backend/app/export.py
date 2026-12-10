@@ -25,6 +25,7 @@ HEADERS = [
     ("Código", 10), ("Categoría", 20), ("Obligatorio", 12), ("Requisito", 60),
     ("Estado", 14), ("Justificación", 70), ("Evidencias (documentos)", 40),
     ("Revisión", 12), ("Estado corregido por una persona", 18), ("Cita literal del pliego", 70),
+    ("Riesgo", 10), ("Acción recomendada (IA)", 60), ("Borrador de texto para la oferta (IA)", 70),
 ]
 
 
@@ -60,6 +61,9 @@ def build_workbook(doc: models.Document) -> bytes:
             REVIEW_LABEL.get(req.review_status, req.review_status),
             "Sí" if a and a.human_modified else "",
             req.source_quote,
+            req.recommendation.risk.capitalize() if req.recommendation else "",
+            req.recommendation.action if req.recommendation else "",
+            req.recommendation.offer_text if req.recommendation else "",
         ])
         row = ws.max_row
         if estado in FILL:
@@ -67,6 +71,19 @@ def build_workbook(doc: models.Document) -> bytes:
         for c in ws[row]:
             c.alignment = Alignment(wrap_text=True, vertical="top")
     ws.auto_filter.ref = ws.dimensions
+
+    if doc.review is not None:
+        rv = wb.create_sheet("Revisión global")
+        rv.column_dimensions["A"].width = 28
+        rv.column_dimensions["B"].width = 110
+        rows = [("Resumen (IA)", doc.review.summary)]
+        rows += [("Incoherencia detectada", t) for t in doc.review.inconsistencies or []]
+        rows += [("Posible diferencial", t) for t in doc.review.differentials or []]
+        for label, text in rows:
+            rv.append([label, text])
+            for c in rv[rv.max_row]:
+                c.alignment = Alignment(wrap_text=True, vertical="top")
+            rv.cell(row=rv.max_row, column=1).font = Font(bold=True)
 
     buf = BytesIO()
     wb.save(buf)

@@ -81,6 +81,13 @@ export const api = {
   assessRequirements: (docId, replace = false) =>
     request(`/documents/${docId}/assess-requirements?replace=${replace}`, { method: "POST" }),
   listAssessments: (docId) => request(`/documents/${docId}/assessments`),
+
+  // Propuesta de mejoras de la oferta
+  proposeImprovements: (docId, replace = false) =>
+    request(`/documents/${docId}/improvements?replace=${replace}`, { method: "POST" }),
+  getImprovements: (docId) => request(`/documents/${docId}/improvements`),
+  updateRecommendation: (id, data) => request(`/recommendations/${id}`, json("PATCH", data)),
+
   // El Excel se pide con la sesión y se descarga desde el navegador.
   downloadExport: async (docId) => {
     const res = await fetchApi(`/documents/${docId}/export.xlsx`);

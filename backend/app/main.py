@@ -14,6 +14,7 @@ from .config import settings
 from .database import Base, SessionLocal, engine, get_db
 from .assessment import router as assessment_router
 from .export import router as export_router
+from .improvement import router as improvement_router
 from .knowledge import router as knowledge_router
 from .readers import ReadError, read_document
 
@@ -39,6 +40,7 @@ app.include_router(auth.router)
 app.include_router(knowledge_router, dependencies=protected)
 app.include_router(assessment_router, dependencies=protected)
 app.include_router(export_router, dependencies=protected)
+app.include_router(improvement_router, dependencies=protected)
 
 
 @app.get("/health")
@@ -160,6 +162,7 @@ def extract_document_requirements(
         raise HTTPException(502, str(exc)) from exc
 
     doc.requirements.clear()
+    doc.review = None
     for item in extracted:
         doc.requirements.append(
             models.Requirement(

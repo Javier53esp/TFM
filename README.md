@@ -188,9 +188,12 @@ Estado: ✅ implementado en el MVP · ⏳ previsto, fuera del MVP.
 - Corrección humana del veredicto, que queda marcada.
 - ⏳ Detección de riesgos y dependencias técnicas.
 
-### 5.7. Análisis y propuesta de mejoras de la oferta ⏳
+### 5.7. Análisis y propuesta de mejoras de la oferta ✅
 
-- Evaluación de la oferta frente a los requisitos, detección de inconsistencias y generación de recomendaciones y elementos diferenciales con IA.
+- Para cada requisito con brecha o cumplimiento parcial, la IA propone una acción concreta, el riesgo (alto, medio o bajo) y un borrador de texto para la oferta.
+- Revisión global: resumen de viabilidad, posibles incoherencias entre veredictos y posibles elementos diferenciales apoyados en fortalezas reales.
+- La IA no puede inventar capacidades: lo que no consta aparece como `[COMPLETAR: ...]`, y lo que hay que conseguir se presenta como acción, no como un hecho.
+- Todo es un borrador editable por una persona y se incluye en el Excel exportado.
 
 Las recomendaciones generadas por la inteligencia artificial estarán sujetas a revisión y validación humana.
 
