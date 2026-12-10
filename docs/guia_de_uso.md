@@ -44,17 +44,34 @@ Con el contraste hecho, pulsa **Proponer mejoras de la oferta**. La IA añade:
 
 Son borradores: donde falta información verás `[COMPLETAR: ...]`, y lo que la empresa aún no tiene se presenta como algo por hacer. Revísalos siempre antes de usarlos. Si repites el contraste, la propuesta anterior se borra, porque dependía de él. El Excel incluye estas columnas y una hoja «Revisión global».
 
-## 4. Cómo interpretar el resultado
+## 4. Viabilidad económica, resultado e histórico
+
+Todo esto está en la página de la oportunidad, debajo de los pliegos. Aquí **no interviene la IA**: tú escribes los datos y el programa calcula.
+
+### Viabilidad económica
+1. En **Costes**, pulsa **Añadir coste** y rellena concepto, tipo (personal, subcontratación, licencias, infraestructura, otros) e importe.
+2. Indica el **precio de la oferta**, el porcentaje de **imprevistos** sobre los costes y tus márgenes: el **objetivo** (el que quieres lograr) y el **mínimo** (por debajo del cual no compensa).
+3. Pulsa **Guardar y calcular**. Verás costes directos, imprevistos, coste total, margen (en € y en % del precio) y el precio necesario para lograr el margen objetivo.
+4. **Veredicto**: *Viable* (margen ≥ objetivo), *Ajustada* (entre el mínimo y el objetivo) o *No viable* (por debajo del mínimo). Sin precio no hay veredicto.
+5. La tabla de **escenarios** repite el cálculo con costes +10 %, costes +20 %, precio −5 % y precio −10 %, para ver cuánto aguanta la oferta.
+6. Si el contraste técnico tiene brechas en requisitos obligatorios, se avisa: cubrirlas puede suponer costes que no estén en tu lista.
+
+### Estado de la oferta y histórico del cliente
+1. En **Estado de la oferta** indica si está en preparación, presentada, ganada, perdida o descartada, el importe ofertado y notas (motivo del resultado, lecciones aprendidas). Pulsa **Guardar estado**.
+2. **Histórico del cliente** lista las demás oportunidades con el mismo cliente (se comparan los nombres sin distinguir mayúsculas ni espacios sobrantes: escríbelo siempre igual), con su estado, importe y notas. La **tasa de éxito** es ganadas / (ganadas + perdidas); las demás no cuentan.
+3. **Ver textos reutilizables** muestra los borradores de texto de las mejoras (apartado «Mejorar la oferta») de esa oferta anterior, para consultarlos y adaptarlos. Son borradores: revísalos antes de usarlos.
+
+## 5. Cómo interpretar el resultado
 
 - La barra de resumen cuenta solo los requisitos evaluables (sin rechazados ni informativos) y avisa de cuántas brechas son en requisitos **obligatorios**: son las que importan antes de decidir si se presenta una oferta.
 - Una brecha puede significar dos cosas: la empresa no lo hace, **o** no está documentado en el conocimiento cargado. Si crees que se cumple, la solución suele ser subir el documento que lo demuestra y repetir el contraste.
 - La IA no es determinista: dos ejecuciones pueden diferir en algún requisito límite. Por eso la última palabra es siempre de una persona.
 
-## 5. Cuánto cuesta
+## 6. Cuánto cuesta
 
 Cada extracción y cada contraste hacen llamadas a la API de Anthropic, que se facturan por uso. Con el modelo por defecto, un pliego de decenas de requisitos tarda del orden de uno o dos minutos. El gasto real se consulta en la consola de Anthropic (apartado de uso). Los embeddings se calculan en local y no cuestan nada.
 
-## 6. Problemas frecuentes
+## 7. Problemas frecuentes
 
 | Síntoma | Causa probable |
 |---|---|

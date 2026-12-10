@@ -13,7 +13,9 @@ from .ai.schemas import Category
 from .config import settings
 from .database import Base, SessionLocal, engine, get_db
 from .assessment import router as assessment_router
+from .economics import router as economics_router
 from .export import router as export_router
+from .history import router as history_router
 from .improvement import router as improvement_router
 from .knowledge import router as knowledge_router
 from .readers import ReadError, read_document
@@ -41,6 +43,8 @@ app.include_router(knowledge_router, dependencies=protected)
 app.include_router(assessment_router, dependencies=protected)
 app.include_router(export_router, dependencies=protected)
 app.include_router(improvement_router, dependencies=protected)
+app.include_router(history_router, dependencies=protected)
+app.include_router(economics_router, dependencies=protected)
 
 
 @app.get("/health")

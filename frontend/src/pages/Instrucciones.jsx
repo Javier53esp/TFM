@@ -9,8 +9,8 @@ const ALCANCE = [
   { nombre: "Conocimiento corporativo", texto: "Guarda lo que la empresa sabe hacer: metodologías, referencias, perfiles, certificaciones.", hecho: true },
   { nombre: "Viabilidad técnica", texto: "Contrasta cada requisito con ese conocimiento: cumple, parcial o brecha, con evidencias.", hecho: true },
   { nombre: "Mejora de la oferta", texto: "Propone acciones y borradores de texto para los requisitos con brecha o cumplimiento parcial.", hecho: true },
-  { nombre: "Histórico de ofertas por cliente", texto: "Consultar ofertas anteriores y reutilizar sus contenidos y resultados.", hecho: false },
-  { nombre: "Viabilidad económica", texto: "Estimar costes, márgenes y rentabilidad, y comparar escenarios.", hecho: false },
+  { nombre: "Histórico de ofertas por cliente", texto: "Consulta las ofertas anteriores a un mismo cliente, sus resultados y los textos que puedes reutilizar.", hecho: true },
+  { nombre: "Viabilidad económica", texto: "Estima costes, márgenes y rentabilidad, y compara escenarios. Los cálculos los hace el programa.", hecho: true },
 ];
 
 const PROBLEMAS = [
@@ -43,7 +43,7 @@ export default function Instrucciones() {
       </div>
 
       <h2>Qué abarca</h2>
-      <p className="muted">El proyecto completo. Lo marcado como «Próximamente» aún no está disponible.</p>
+      <p className="muted">El proyecto completo. Lo marcado como «Próximamente» aún no está disponible; ahora mismo todo lo anterior ya funciona.</p>
       <ul className="list scope-list">
         {ALCANCE.map((a) => (
           <li key={a.nombre}>
@@ -109,6 +109,26 @@ export default function Instrucciones() {
         <li className="usa-process-list__item">
           <h3 className="usa-process-list__heading">Filtra y descarga el Excel</h3>
           <p>Filtra por estado o por obligatorios y pulsa <strong>Descargar Excel</strong> para trabajar o compartir el resultado.</p>
+        </li>
+        <li className="usa-process-list__item">
+          <h3 className="usa-process-list__heading">Calcula la viabilidad económica</h3>
+          <p>
+            En la oportunidad, apartado <strong>Viabilidad económica</strong>, añade los costes (personal, subcontratación, licencias…),
+            un porcentaje de imprevistos y el precio de la oferta, y fija tu margen objetivo y tu margen mínimo. Al pulsar{" "}
+            <strong>Guardar y calcular</strong> el programa calcula el margen, el precio necesario para llegar al objetivo y cómo cambia
+            todo si los costes suben un 10 % o un 20 %, o si el precio baja un 5 % o un 10 %. El veredicto es{" "}
+            <strong>Viable</strong> (margen igual o superior al objetivo), <strong>Ajustada</strong> (entre el mínimo y el objetivo) o{" "}
+            <strong>No viable</strong>. Los importes los escribes tú: la IA no inventa cifras.
+          </p>
+        </li>
+        <li className="usa-process-list__item">
+          <h3 className="usa-process-list__heading">Anota el resultado y consulta el histórico</h3>
+          <p>
+            En <strong>Estado de la oferta</strong> indica si está en preparación, presentada, ganada, perdida o descartada, con el importe
+            ofertado y unas notas (por qué se ganó o se perdió). En <strong>Histórico del cliente</strong> verás las demás oportunidades del
+            mismo cliente (se reconocen por el nombre del cliente, sin distinguir mayúsculas), su resultado y la tasa de éxito, y podrás{" "}
+            <strong>ver los textos reutilizables</strong> de sus ofertas para adaptarlos.
+          </p>
         </li>
         {user?.role === "admin" && (
           <li className="usa-process-list__item">

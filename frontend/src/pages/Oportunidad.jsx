@@ -2,6 +2,9 @@ import { Link, useNavigate, useParams } from "react-router-dom";
 import { api } from "../api.js";
 import { useAction, useFetch } from "../hooks.js";
 import { ErrorBanner, Loading } from "../components/Feedback.jsx";
+import HistoricoCliente from "../components/HistoricoCliente.jsx";
+import ResultadoOferta from "../components/ResultadoOferta.jsx";
+import ViabilidadEconomica from "../components/ViabilidadEconomica.jsx";
 
 export default function Oportunidad() {
   const { id } = useParams();
@@ -50,6 +53,15 @@ export default function Oportunidad() {
           ))}
         </ul>
       )}
+
+      <h2>Estado de la oferta</h2>
+      <ResultadoOferta oppId={id} />
+
+      <h2>Histórico del cliente</h2>
+      <HistoricoCliente oppId={id} />
+
+      <h2>Viabilidad económica</h2>
+      <ViabilidadEconomica oppId={id} />
     </>
   );
 }
