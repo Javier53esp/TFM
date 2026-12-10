@@ -172,13 +172,19 @@ Estado: ✅ implementado en el MVP · ⏳ previsto, fuera del MVP.
 - Búsqueda por significado con embeddings locales y pgvector.
 - Recuperación de los fragmentos relevantes para cada requisito.
 
-### 5.4. Histórico de ofertas por cliente ⏳
+### 5.4. Histórico de ofertas por cliente ✅
 
-- Registro y consulta de ofertas anteriores, reutilización de contenidos y resultados históricos.
+- Cada oportunidad tiene un estado (en preparación, presentada, ganada, perdida, descartada), el importe ofertado y notas, que anota una persona.
+- La página de una oportunidad muestra las demás del mismo cliente (el nombre se compara sin distinguir mayúsculas) con su resultado, y la tasa de éxito (ganadas / (ganadas + perdidas)), calculada por el código.
+- Los borradores de texto de ofertas anteriores se pueden consultar para reutilizarlos.
+- ⏳ Búsqueda semántica de contenidos reutilizables entre todas las ofertas, y vista global de clientes.
 
-### 5.5. Análisis de viabilidad económica ⏳
+### 5.5. Análisis de viabilidad económica ✅
 
-- Estimación de costes, márgenes y rentabilidad, comparación de escenarios y riesgos económicos.
+- La persona introduce las líneas de coste, los imprevistos, el precio y sus márgenes objetivo y mínimo; **el código calcula** costes totales, margen, precio necesario para el margen objetivo y un veredicto (viable, ajustada, no viable). La IA no interviene.
+- Cinco escenarios automáticos: base, costes +10 %, costes +20 %, precio −5 % y precio −10 %.
+- Se avisa de las brechas obligatorias del contraste técnico como riesgo no incluido en los costes.
+- ⏳ Estimación de costes a partir de histórico y detección automática de riesgos económicos.
 
 ### 5.6. Análisis de viabilidad técnica ✅ (contraste de requisitos)
 

@@ -73,6 +73,16 @@ export const api = {
   uploadDocument: (oppId, file) => upload(`/opportunities/${oppId}/documents`, file),
   getDocument: (id) => request(`/documents/${id}`),
 
+  // Histórico por cliente y resultado de la oferta
+  getResult: (oppId) => request(`/opportunities/${oppId}/result`),
+  saveResult: (oppId, data) => request(`/opportunities/${oppId}/result`, json("PUT", data)),
+  getHistory: (oppId) => request(`/opportunities/${oppId}/history`),
+  getOfferTexts: (oppId) => request(`/opportunities/${oppId}/offer-texts`),
+
+  // Viabilidad económica
+  getEconomics: (oppId) => request(`/opportunities/${oppId}/economics`),
+  saveEconomics: (oppId, data) => request(`/opportunities/${oppId}/economics`, json("PUT", data)),
+
   // Requisitos y contraste
   extractRequirements: (docId, replace = false) =>
     request(`/documents/${docId}/extract-requirements?replace=${replace}`, { method: "POST" }),

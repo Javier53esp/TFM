@@ -26,6 +26,8 @@ flowchart LR
 5. **Revisión humana:** una persona acepta o rechaza requisitos y puede corregir cualquier veredicto, que queda marcado.
 6. **Mejoras de la oferta:** para los requisitos en brecha o parcial, el LLM recibe el requisito, el veredicto, la justificación y las evidencias ya citadas, y propone acción, riesgo y un borrador de texto. Una segunda llamada hace la revisión global (resumen, incoherencias, diferenciales). Las propuestas se descartan si el contraste se repite y son editables por una persona.
 
+7. **Histórico y viabilidad económica (sin IA):** el estado de la oferta (`offer_results`) y los datos económicos (`economic_analyses`) los escribe una persona; el histórico agrupa por el nombre del cliente y la viabilidad se calcula en `backend/app/economics.py` (función `compute`). Son dos tablas nuevas, así que `create_all` las crea al arrancar sin tocar las existentes.
+
 ## Decisiones de diseño
 
 | Decisión | Motivo |
@@ -35,6 +37,8 @@ flowchart LR
 | El LLM solo ve las evidencias recuperadas | Evita que «complete» con conocimiento externo; si no hay evidencia, es una brecha. |
 | Embeddings locales | Privacidad y coste: no se envían los documentos corporativos para indexarlos. |
 | Los datos del contrato (presupuesto, plazo, puntuaciones) son «informativos» | No son capacidades de la empresa; contarlos como brechas distorsionaba el resumen. |
+| Los importes, márgenes y veredictos económicos los calcula el código | Son cifras que no pueden inventarse ni variar entre ejecuciones; la persona escribe los datos y ve los escenarios. |
+| El histórico se agrupa por el nombre del cliente | Evita una tabla de clientes en este MVP; el inconveniente es que «Acme» y «Acme S.A.» son clientes distintos. |
 | Mismo stack desde el inicio (FastAPI, PostgreSQL, React, JWT, Docker) | Evitar migraciones costosas; las piezas se añadieron una a una por fases. |
 | El rol y el estado activo se leen de la base de datos en cada petición | Desactivar a alguien o cambiarle el rol surte efecto al instante, a pesar de que el JWT dure 8 horas. |
 | Repositorio público: sin credenciales ni datos reales | Todos los datos de demostración son ficticios o públicos; los secretos solo viven en `.env`. |
@@ -76,6 +80,4 @@ La interfaz sigue el [U.S. Web Design System (USWDS)](https://designsystem.digit
 ## Hoja de ruta
 
 1. Medición de calidad con una referencia humana (extracción y contraste), comparando modelos.
-2. Histórico de ofertas por cliente.
-3. Viabilidad económica (costes, márgenes, escenarios).
-4. Endurecimiento para producción (HTTPS, migraciones, cookies seguras, OCR opcional).
+2. Endurecimiento para producción (HTTPS, migraciones, cookies seguras, OCR opcional).

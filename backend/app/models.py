@@ -1,7 +1,7 @@
 from datetime import datetime, timezone
 
 from pgvector.sqlalchemy import Vector
-from sqlalchemy import JSON, Boolean, DateTime, ForeignKey, Integer, String, Text
+from sqlalchemy import JSON, Boolean, DateTime, Float, ForeignKey, Integer, String, Text
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from .ai.embeddings import EMBEDDING_DIM
@@ -24,6 +24,12 @@ class Opportunity(Base):
 
     documents: Mapped[list["Document"]] = relationship(
         back_populates="opportunity", cascade="all, delete-orphan"
+    )
+    result: Mapped["OfferResult | None"] = relationship(
+        cascade="all, delete-orphan", uselist=False
+    )
+    economics: Mapped["EconomicAnalysis | None"] = relationship(
+        cascade="all, delete-orphan", uselist=False
     )
 
 
@@ -173,3 +179,32 @@ class User(Base):
     role: Mapped[str] = mapped_column(String(10), default="user")  # admin | user
     active: Mapped[bool] = mapped_column(Boolean, default=True)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now)
+
+
+class OfferResult(Base):
+    """Estado y resultado de la oferta de una oportunidad (alimenta el histórico por cliente)."""
+
+    __tablename__ = "offer_results"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    opportunity_id: Mapped[int] = mapped_column(ForeignKey("opportunities.id"), unique=True)
+    # en_preparacion | presentada | ganada | perdida | descartada
+    status: Mapped[str] = mapped_column(String(20), default="en_preparacion")
+    amount: Mapped[float | None] = mapped_column(Float, default=None)  # importe ofertado
+    notes: Mapped[str] = mapped_column(Text, default="")  # motivo, lecciones aprendidas
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now, onupdate=_now)
+
+
+class EconomicAnalysis(Base):
+    """Datos económicos introducidos por una persona. Los resultados se calculan en el código."""
+
+    __tablename__ = "economic_analyses"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    opportunity_id: Mapped[int] = mapped_column(ForeignKey("opportunities.id"), unique=True)
+    price: Mapped[float | None] = mapped_column(Float, default=None)  # precio de la oferta
+    contingency_pct: Mapped[float] = mapped_column(Float, default=0.0)
+    target_margin_pct: Mapped[float] = mapped_column(Float, default=15.0)
+    min_margin_pct: Mapped[float] = mapped_column(Float, default=5.0)
+    lines = mapped_column(JSON, default=list)  # [{concept, category, amount}]
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now, onupdate=_now)
