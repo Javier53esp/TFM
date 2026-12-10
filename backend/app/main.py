@@ -13,6 +13,7 @@ from .ai.schemas import Category
 from .config import settings
 from .database import Base, engine, get_db
 from .assessment import router as assessment_router
+from .export import router as export_router
 from .knowledge import router as knowledge_router
 from .readers import ReadError, read_document
 
@@ -32,6 +33,7 @@ app = FastAPI(title="Plataforma de ofertas comerciales", version="0.1.0", lifesp
 
 app.include_router(knowledge_router)
 app.include_router(assessment_router)
+app.include_router(export_router)
 
 
 @app.get("/health")

@@ -86,4 +86,30 @@ describe("pantalla de documento", () => {
     const alert = await screen.findByRole("alert");
     expect(within(alert).getByText(/No hay conocimiento corporativo cargado/)).toBeInTheDocument();
   });
+
+  it("filtra por estado y por obligatorios, y ofrece descargar el Excel", async () => {
+    const r1 = req();
+    const r2 = req({ id: 2, code: "RT-09", text: "OCR de documentos", mandatory: false });
+    setup({
+      "GET /documents/1/requirements": [r1, r2],
+      "GET /documents/1/assessments": [
+        { requirement: r1, assessment: assessment() },
+        { requirement: r2, assessment: assessment({ id: 11, status: "brecha", justification: "No disponemos de OCR.", evidence: [] }) },
+      ],
+      "GET /documents/1/assessment-summary": summary(),
+    });
+    renderAt("/documentos/1", <Documento />, "/documentos/:id");
+    expect(await screen.findByText("OCR de documentos")).toBeInTheDocument();
+
+    await userEvent.selectOptions(screen.getByLabelText(/Estado/), "brecha");
+    expect(screen.queryByText("Certificación ISO 27001")).not.toBeInTheDocument();
+    expect(screen.getByText("OCR de documentos")).toBeInTheDocument();
+
+    await userEvent.selectOptions(screen.getByLabelText(/Estado/), "todos");
+    await userEvent.click(screen.getByLabelText(/Solo obligatorios/));
+    expect(screen.queryByText("OCR de documentos")).not.toBeInTheDocument();
+    expect(screen.getByText(/Mostrando 1 de 2/)).toBeInTheDocument();
+
+    expect(screen.getByRole("link", { name: /Descargar Excel/ })).toHaveAttribute("href", "/api/documents/1/export.xlsx");
+  });
 });

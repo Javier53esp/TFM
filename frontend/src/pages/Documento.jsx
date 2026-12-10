@@ -25,6 +25,8 @@ export default function Documento() {
   const assessments = useFetch(() => api.listAssessments(id), [id]);
   const summary = useFetch(() => api.assessmentSummary(id), [id]);
   const action = useAction();
+  const [statusFilter, setStatusFilter] = useState("todos");
+  const [onlyMandatory, setOnlyMandatory] = useState(false);
 
   const requirements = reqs.data ?? [];
   const assessmentByReq = new Map(
@@ -32,6 +34,14 @@ export default function Documento() {
   );
   const hasAssessments = assessmentByReq.size > 0;
   const active = requirements.filter((r) => r.review_status !== "rejected");
+
+  function statusOf(r) {
+    if (r.category === "informativo") return "informativo";
+    return assessmentByReq.get(r.id)?.status ?? "sin_evaluar";
+  }
+  const visible = requirements.filter(
+    (r) => (statusFilter === "todos" || statusOf(r) === statusFilter) && (!onlyMandatory || r.mandatory)
+  );
 
   function reloadAll() {
     reqs.reload();
@@ -95,8 +105,30 @@ export default function Documento() {
           La IA propone y tú decides: acepta, rechaza o corrige cada requisito. Los rechazados no cuentan en el contraste.
         </p>
       )}
+      {requirements.length > 0 && (
+        <div className="actions filters">
+          <label>
+            Estado{" "}
+            <select value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)}>
+              <option value="todos">Todos</option>
+              <option value="brecha">Brecha</option>
+              <option value="parcial">Parcial</option>
+              <option value="cumple">Cumple</option>
+              <option value="sin_evaluar">Sin evaluar</option>
+              <option value="informativo">Informativo</option>
+            </select>
+          </label>
+          <label>
+            <input type="checkbox" checked={onlyMandatory} onChange={(e) => setOnlyMandatory(e.target.checked)} /> Solo obligatorios
+          </label>
+          <span className="muted">Mostrando {visible.length} de {requirements.length}</span>
+          <a className="button" href={api.exportUrl(id)} download>
+            Descargar Excel
+          </a>
+        </div>
+      )}
       <ul className="req-list">
-        {requirements.map((r) => (
+        {visible.map((r) => (
           <RequirementItem
             key={r.id}
             req={r}

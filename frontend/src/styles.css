@@ -90,3 +90,10 @@ details summary { cursor: pointer; color: var(--primary); font-size: 0.9rem; }
 .bar-brecha { background: #dc2626; }
 .bar-sin_evaluar { background: #9ca3af; }
 .summary-chips { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; margin-top: 0.6rem; }
+
+.filters select { padding: 0.35rem 0.5rem; }
+a.button {
+  background: #fff; color: #1d4ed8; border: 1px solid #1d4ed8; border-radius: 6px;
+  padding: 0.5rem 0.9rem; font-weight: 600; text-decoration: none;
+}
+a.button:hover { background: #eff6ff; }
