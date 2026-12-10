@@ -9,6 +9,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from . import models
+from .auth import require_admin
 from .ai.embeddings import Embedder, chunk_text, get_embedder
 from .config import settings
 from .database import get_db
@@ -104,7 +105,7 @@ def list_knowledge_documents(db: Session = Depends(get_db)):
     return [_out(d) for d in docs]
 
 
-@router.delete("/documents/{document_id}", status_code=204)
+@router.delete("/documents/{document_id}", status_code=204, dependencies=[Depends(require_admin)])
 def delete_knowledge_document(document_id: int, db: Session = Depends(get_db)):
     doc = db.get(models.KnowledgeDocument, document_id)
     if doc is None:

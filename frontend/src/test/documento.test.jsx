@@ -110,6 +110,6 @@ describe("pantalla de documento", () => {
     expect(screen.queryByText("OCR de documentos")).not.toBeInTheDocument();
     expect(screen.getByText(/Mostrando 1 de 2/)).toBeInTheDocument();
 
-    expect(screen.getByRole("link", { name: /Descargar Excel/ })).toHaveAttribute("href", "/api/documents/1/export.xlsx");
+    expect(screen.getByRole("button", { name: /Descargar Excel/ })).toBeEnabled();
   });
 });

@@ -92,8 +92,12 @@ details summary { cursor: pointer; color: var(--primary); font-size: 0.9rem; }
 .summary-chips { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; margin-top: 0.6rem; }
 
 .filters select { padding: 0.35rem 0.5rem; }
-a.button {
-  background: #fff; color: #1d4ed8; border: 1px solid #1d4ed8; border-radius: 6px;
-  padding: 0.5rem 0.9rem; font-weight: 600; text-decoration: none;
-}
-a.button:hover { background: #eff6ff; }
+button.secondary { background: #fff; color: #1d4ed8; border: 1px solid #1d4ed8; }
+button.secondary:hover:not(:disabled) { background: #eff6ff; }
+button.link { background: none; color: #d1d5db; padding: 0; text-decoration: underline; font-weight: 400; }
+button.link:hover:not(:disabled) { background: none; color: #fff; }
+.topbar .session { margin-left: auto; display: flex; gap: 1rem; color: #d1d5db; align-items: center; }
+.login { max-width: 26rem; }
+.form { display: flex; flex-direction: column; gap: 0.9rem; }
+.form label, .form-row label { display: flex; flex-direction: column; gap: 0.25rem; font-weight: 600; }
+.form input, .form-row input, .form-row select { font: inherit; padding: 0.5rem; border: 1px solid var(--line); border-radius: 6px; }

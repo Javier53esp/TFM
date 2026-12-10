@@ -6,12 +6,12 @@ from fastapi import Depends, FastAPI, File, HTTPException, UploadFile
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from . import models, schemas
+from . import auth, models, schemas
 from .ai.extractor import ExtractionError, extract_requirements, quote_is_verified
 from .ai.llm import get_llm_client
 from .ai.schemas import Category
 from .config import settings
-from .database import Base, engine, get_db
+from .database import Base, SessionLocal, engine, get_db
 from .assessment import router as assessment_router
 from .export import router as export_router
 from .knowledge import router as knowledge_router
@@ -25,15 +25,20 @@ async def lifespan(app: FastAPI):
         with engine.begin() as conn:
             conn.exec_driver_sql("CREATE EXTENSION IF NOT EXISTS vector")
     Base.metadata.create_all(engine)
+    with SessionLocal() as db:
+        auth.bootstrap_admin(db)
     yield
 
 
 app = FastAPI(title="Plataforma de ofertas comerciales", version="0.1.0", lifespan=lifespan)
 
 
-app.include_router(knowledge_router)
-app.include_router(assessment_router)
-app.include_router(export_router)
+# Todo requiere sesión salvo /health y /auth/login.
+protected = [Depends(auth.get_current_user)]
+app.include_router(auth.router)
+app.include_router(knowledge_router, dependencies=protected)
+app.include_router(assessment_router, dependencies=protected)
+app.include_router(export_router, dependencies=protected)
 
 
 @app.get("/health")
@@ -41,7 +46,7 @@ def health():
     return {"status": "ok"}
 
 
-@app.post("/opportunities", response_model=schemas.OpportunityOut, status_code=201)
+@app.post("/opportunities", dependencies=protected, response_model=schemas.OpportunityOut, status_code=201)
 def create_opportunity(data: schemas.OpportunityCreate, db: Session = Depends(get_db)):
     opp = models.Opportunity(name=data.name.strip(), client=data.client)
     db.add(opp)
@@ -49,7 +54,7 @@ def create_opportunity(data: schemas.OpportunityCreate, db: Session = Depends(ge
     return opp
 
 
-@app.get("/opportunities", response_model=list[schemas.OpportunityOut])
+@app.get("/opportunities", dependencies=protected, response_model=list[schemas.OpportunityOut])
 def list_opportunities(db: Session = Depends(get_db)):
     return db.scalars(select(models.Opportunity).order_by(models.Opportunity.id)).all()
 
@@ -61,13 +66,14 @@ def _get_opportunity(db: Session, opportunity_id: int) -> models.Opportunity:
     return opp
 
 
-@app.get("/opportunities/{opportunity_id}", response_model=schemas.OpportunityOut)
+@app.get("/opportunities/{opportunity_id}", dependencies=protected, response_model=schemas.OpportunityOut)
 def get_opportunity(opportunity_id: int, db: Session = Depends(get_db)):
     return _get_opportunity(db, opportunity_id)
 
 
 @app.post(
     "/opportunities/{opportunity_id}/documents",
+    dependencies=protected,
     response_model=schemas.DocumentDetail,
     status_code=201,
 )
@@ -111,6 +117,7 @@ async def upload_document(
 
 @app.get(
     "/opportunities/{opportunity_id}/documents",
+    dependencies=protected,
     response_model=list[schemas.DocumentOut],
 )
 def list_documents(opportunity_id: int, db: Session = Depends(get_db)):
@@ -118,7 +125,7 @@ def list_documents(opportunity_id: int, db: Session = Depends(get_db)):
     return opp.documents
 
 
-@app.get("/documents/{document_id}", response_model=schemas.DocumentDetail)
+@app.get("/documents/{document_id}", dependencies=protected, response_model=schemas.DocumentDetail)
 def get_document(document_id: int, db: Session = Depends(get_db)):
     doc = db.get(models.Document, document_id)
     if doc is None:
@@ -128,6 +135,7 @@ def get_document(document_id: int, db: Session = Depends(get_db)):
 
 @app.post(
     "/documents/{document_id}/extract-requirements",
+    dependencies=protected,
     response_model=list[schemas.RequirementOut],
     status_code=201,
 )
@@ -167,7 +175,7 @@ def extract_document_requirements(
     return doc.requirements
 
 
-@app.get("/documents/{document_id}/requirements", response_model=list[schemas.RequirementOut])
+@app.get("/documents/{document_id}/requirements", dependencies=protected, response_model=list[schemas.RequirementOut])
 def list_requirements(document_id: int, db: Session = Depends(get_db)):
     doc = db.get(models.Document, document_id)
     if doc is None:
@@ -175,7 +183,7 @@ def list_requirements(document_id: int, db: Session = Depends(get_db)):
     return doc.requirements
 
 
-@app.patch("/requirements/{requirement_id}", response_model=schemas.RequirementOut)
+@app.patch("/requirements/{requirement_id}", dependencies=protected, response_model=schemas.RequirementOut)
 def update_requirement(
     requirement_id: int, data: schemas.RequirementUpdate, db: Session = Depends(get_db)
 ):

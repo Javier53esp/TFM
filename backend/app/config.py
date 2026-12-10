@@ -29,6 +29,15 @@ class Settings(BaseSettings):
     # si se cambia a un modelo con otra dimensión hay que cambiarla también.
     embedding_model: str = "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
 
+    # Autenticación. Si JWT_SECRET está vacío (o es el de ejemplo) se genera uno aleatorio al
+    # arrancar: funciona, pero las sesiones se cierran cada vez que se reinicia el backend.
+    jwt_secret: str = ""
+    token_hours: int = 8
+    # Primer administrador: solo se crea si no hay ningún usuario.
+    admin_email: str = ""
+    admin_password: str = ""
+    admin_name: str = "Administrador"
+
     upload_dir: Path = ROOT_DIR / "data" / "uploads"
     max_upload_mb: int = 20
 

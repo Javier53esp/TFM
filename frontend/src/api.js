@@ -1,4 +1,6 @@
 // Cliente de la API del backend. Todas las llamadas pasan por aquí.
+import { clearToken, getToken, SESSION_EXPIRED } from "./session.js";
+
 const BASE = import.meta.env.VITE_API_URL ?? "/api";
 
 export class ApiError extends Error {
@@ -8,12 +10,25 @@ export class ApiError extends Error {
   }
 }
 
-async function request(path, options = {}) {
-  let res;
+function withAuth(options) {
+  const token = getToken();
+  if (!token) return options;
+  return { ...options, headers: { ...(options.headers ?? {}), Authorization: `Bearer ${token}` } };
+}
+
+async function fetchApi(path, options = {}) {
   try {
-    res = await fetch(BASE + path, options);
+    return await fetch(BASE + path, withAuth(options));
   } catch {
     throw new ApiError("No se puede conectar con el backend. ¿Está arrancado (uvicorn)?", 0);
+  }
+}
+
+async function request(path, options = {}) {
+  const res = await fetchApi(path, options);
+  if (res.status === 401 && getToken() && path !== "/auth/login") {
+    clearToken();
+    window.dispatchEvent(new Event(SESSION_EXPIRED));
   }
   if (!res.ok) {
     let message = `Error ${res.status}`;
@@ -43,6 +58,13 @@ function upload(path, file, fields = {}) {
 }
 
 export const api = {
+  // Sesión y usuarios
+  login: (email, password) => request("/auth/login", json("POST", { email, password })),
+  me: () => request("/auth/me"),
+  listUsers: () => request("/users"),
+  createUser: (data) => request("/users", json("POST", data)),
+  updateUser: (id, data) => request(`/users/${id}`, json("PATCH", data)),
+
   // Oportunidades y documentos
   listOpportunities: () => request("/opportunities"),
   getOpportunity: (id) => request(`/opportunities/${id}`),
@@ -59,7 +81,27 @@ export const api = {
   assessRequirements: (docId, replace = false) =>
     request(`/documents/${docId}/assess-requirements?replace=${replace}`, { method: "POST" }),
   listAssessments: (docId) => request(`/documents/${docId}/assessments`),
-  exportUrl: (docId) => `${BASE}/documents/${docId}/export.xlsx`,
+  // El Excel se pide con la sesión y se descarga desde el navegador.
+  downloadExport: async (docId) => {
+    const res = await fetchApi(`/documents/${docId}/export.xlsx`);
+    if (!res.ok) {
+      let message = `Error ${res.status}`;
+      try {
+        message = (await res.json()).detail ?? message;
+      } catch {
+        /* sin detalle */
+      }
+      throw new ApiError(message, res.status);
+    }
+    const blob = await res.blob();
+    const match = /filename\*=UTF-8''([^;]+)/.exec(res.headers.get("Content-Disposition") ?? "");
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = match ? decodeURIComponent(match[1]) : `contraste_${docId}.xlsx`;
+    a.click();
+    URL.revokeObjectURL(url);
+  },
   assessmentSummary: (docId) => request(`/documents/${docId}/assessment-summary`),
   updateAssessment: (id, data) => request(`/assessments/${id}`, json("PATCH", data)),
 
