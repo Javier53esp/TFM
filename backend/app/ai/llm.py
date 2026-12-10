@@ -31,8 +31,16 @@ def parse_structured(client, system: str, user: str, output_format, max_tokens: 
         )
     except anthropic.AuthenticationError as exc:
         raise LLMError("La clave de la API de Anthropic no es válida.") from exc
+    except anthropic.NotFoundError as exc:
+        raise LLMError(
+            "La API no encuentra el modelo configurado (LLM_MODEL) o tu clave no tiene acceso a él. "
+            f"Detalle: {getattr(exc, 'message', '')}"
+        ) from exc
     except anthropic.APIError as exc:
-        raise LLMError(f"Error al llamar a la API de Anthropic: {exc.__class__.__name__}.") from exc
+        detalle = getattr(exc, "message", "")
+        raise LLMError(
+            f"Error al llamar a la API de Anthropic: {exc.__class__.__name__}. {detalle}".strip()
+        ) from exc
 
     if response.stop_reason == "refusal":
         raise LLMError("El modelo ha rechazado analizar este documento.")
