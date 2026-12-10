@@ -13,7 +13,7 @@ from .knowledge import get_embedder_dep, search_chunks
 
 router = APIRouter(tags=["contraste"])
 
-EVIDENCES_PER_REQUIREMENT = 5
+EVIDENCES_PER_REQUIREMENT = 8
 
 
 def _get_document(db: Session, document_id: int) -> models.Document:
