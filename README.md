@@ -117,6 +117,22 @@ npm run dev
 
 Abre <http://localhost:5173>. Más detalles en `frontend/README.md`.
 
+### Toda la aplicación en Docker (fase 6b)
+
+Con un solo comando arrancan la base de datos, el backend y la web, sin instalar Python ni Node en la máquina. Hace falta Docker Desktop abierto y el archivo `.env` rellenado (base de datos, `LLM_API_KEY`, `JWT_SECRET`, `ADMIN_EMAIL` y `ADMIN_PASSWORD`, ver `.env.example`):
+
+```powershell
+docker compose --profile app up -d --build
+```
+
+La primera vez tarda varios minutos (descarga e instala todo). Después abre <http://localhost:8080> (puerto cambiable con `WEB_PORT` en `.env`). Para ver los registros: `docker compose logs -f backend`. Para pararlo: `docker compose --profile app down` (los datos se conservan en volúmenes de Docker).
+
+- Sin `--profile app`, `docker compose up -d` sigue arrancando solo la base de datos, para trabajar en desarrollo con `uvicorn` y `npm run dev`.
+- En este modo solo se expone la web; el backend es accesible únicamente a través de ella (`/api`).
+- El modelo de embeddings (~220 MB) se descarga la primera vez que se sube un documento de conocimiento y queda guardado en un volumen.
+- El backend de Docker no publica el puerto 8000, así que no choca con `uvicorn` si lo tienes abierto; pero ambos usarían la misma base de datos, así que conviene tener solo uno en marcha.
+- Tras cambiar el código: `docker compose --profile app up -d --build`.
+
 ### Usuarios y roles (fase 6)
 
 Toda la API y la web exigen iniciar sesión (solo `/health` y `/auth/login` son públicos). Hay dos roles:

@@ -75,3 +75,10 @@ def test_filename_cannot_escape_upload_dir(client, pdf_bytes, tmp_path):
     assert client.post(f"/opportunities/{opp_id}/documents", files=files).status_code == 201
     assert not (tmp_path / "evil.pdf").exists()
     assert len(list((tmp_path / "uploads").iterdir())) == 1
+
+
+def test_database_url_encodes_special_characters_in_password():
+    from app.config import Settings
+
+    url = Settings(postgres_user="tfm", postgres_password="p@ss:w/rd#1", database_url=None, _env_file=None).sqlalchemy_url
+    assert url == "postgresql+psycopg://tfm:p%40ss%3Aw%2Frd%231@localhost:5432/tfm"
