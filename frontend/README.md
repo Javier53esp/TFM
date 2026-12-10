@@ -9,7 +9,7 @@ Interfaz web en React (Vite). Pantallas:
 
 ## Ejecutar
 
-Requisitos: [Node.js](https://nodejs.org) 20 o superior (versión LTS) y el backend arrancado (`uvicorn app.main:app --reload` en la carpeta `backend`).
+Requisitos: [Node.js](https://nodejs.org) 20 o superior (versión LTS) y el backend arrancado (`uvicorn app.main:app --reload` en la carpeta `backend`). La web pide iniciar sesión: el primer administrador se define en `.env` (ver el README principal, sección 3).
 
 ```powershell
 cd frontend
