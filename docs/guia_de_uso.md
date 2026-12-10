@@ -1,6 +1,6 @@
 # Guía de uso
 
-Cómo se trabaja con la aplicación, de principio a fin. Para instalarla, ver el [README](../README.md).
+Cómo se trabaja con la aplicación, de principio a fin. Dentro de la web hay un resumen de esta guía en el botón **Instrucciones** de la cabecera (`frontend/src/pages/Instrucciones.jsx`); si cambia el flujo de uso, hay que actualizar las dos. Para instalarla, ver el [README](../README.md).
 
 ## 1. Iniciar sesión
 
