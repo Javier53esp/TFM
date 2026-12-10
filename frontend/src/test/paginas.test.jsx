@@ -55,6 +55,7 @@ describe("conocimiento corporativo", () => {
     vi.stubGlobal("confirm", vi.fn(() => false));
     vi.spyOn(window, "confirm").mockReturnValue(false);
     renderAt("/conocimiento", <Conocimiento />, "/conocimiento");
+    await userEvent.click(await screen.findByRole("button", { name: /Documentos de conocimiento/ }));
     await userEvent.click(await screen.findByRole("button", { name: "Borrar" }));
     await waitFor(() => expect(window.confirm).toHaveBeenCalled());
     expect(calls.some((c) => c.method === "DELETE")).toBe(false);

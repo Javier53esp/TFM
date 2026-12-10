@@ -85,7 +85,7 @@ export default function Conocimiento() {
       {docs.loading && <Loading />}
       {docs.data && docs.data.length === 0 && <p className="muted">Aún no hay documentos de conocimiento.</p>}
       {docs.data && docs.data.length > 0 && (
-        <Accordion title={<><Icon name="folder" size={2} /> Documentos de conocimiento ({docs.data.length})</>} headingLevel={3} defaultOpen>
+        <Accordion title={<><Icon name="folder" size={2} /> Documentos de conocimiento ({docs.data.length})</>} headingLevel={3}>
         <ul className="list">
           {docs.data.map((d) => (
             <li key={d.id} className="list-row">
