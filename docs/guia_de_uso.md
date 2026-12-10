@@ -1,0 +1,58 @@
+# Guía de uso
+
+Cómo se trabaja con la aplicación, de principio a fin. Para instalarla, ver el [README](../README.md).
+
+## 1. Iniciar sesión
+
+Entra con el correo y la contraseña que te hayan dado. La sesión dura 8 horas; si caduca, la aplicación te devuelve a la pantalla de inicio de sesión. Si falla cinco veces seguidas con el mismo correo, el acceso se bloquea un minuto.
+
+Los **administradores** ven además la pestaña **Usuarios**, donde crean cuentas, cambian contraseñas y roles, o desactivan cuentas.
+
+## 2. Cargar el conocimiento de la empresa (una vez, y cuando cambie)
+
+Pestaña **Conocimiento corporativo**. Sube los documentos que describen lo que la empresa sabe hacer: metodologías, servicios, referencias de proyectos, perfiles del equipo, certificaciones, solvencia.
+
+- Formatos: PDF (con texto, no escaneado), Word, Excel, PowerPoint, .txt y .md. Los formatos de Mac (Pages, Numbers, Keynote) hay que exportarlos antes a PDF o Office.
+- Elige la categoría que mejor encaje; hoy es solo una etiqueta informativa.
+- Cada documento aparece con su número de fragmentos. Si sale 0, el PDF no tenía texto.
+- La **búsqueda por significado** de esa pantalla sirve para comprobar que el conocimiento está bien cargado: escribe una frase y mira si el primer resultado es el esperado. Los porcentajes de similitud suelen ser bajos (20-40 %); importa el orden, no el valor.
+
+Un documento ambiguo o desactualizado empeora los resultados: la IA solo puede basarse en lo que está aquí.
+
+## 3. Analizar un pliego
+
+1. En **Oportunidades**, crea una oportunidad (nombre y cliente) y ábrela.
+2. **Sube el pliego** (PDF, Word, Excel o PowerPoint) y ábrelo.
+3. Pulsa **Extraer requisitos con IA**. Tarda desde unos segundos hasta un par de minutos según el tamaño.
+4. **Revisa los requisitos.** Cada uno muestra su categoría, si es obligatorio u opcional, su código y, desplegable, la **cita literal del pliego**. Si aparece el aviso «Cita no encontrada en el pliego», la IA ha parafraseado: compruébalo a mano.
+   - **Aceptar** o **Rechazar** cada requisito. Los rechazados no cuentan en el contraste.
+   - Los datos del contrato que no se pueden «cumplir» (presupuesto, plazo, puntuaciones) aparecen como **Informativo** y no se contrastan.
+5. Pulsa **Contrastar con el conocimiento**. Para cada requisito, la IA busca en el conocimiento de la empresa y decide:
+   - ✓ **Cumple**: las evidencias demuestran explícitamente que se cumple todo.
+   - ◐ **Parcial**: se cumple en parte, o la evidencia es indirecta o insuficiente.
+   - ✕ **Brecha**: no hay evidencia, o la evidencia dice que no se cumple.
+
+   Cada veredicto lleva su justificación y las evidencias (fragmentos y documento de origen) desplegables.
+6. **Corrige** lo que no te convenza con «Cambiar a»: el requisito queda marcado como corregido por una persona. Si repites el contraste, se pierden esas correcciones (te avisa antes).
+7. **Filtra** por estado o por obligatorios y **descarga el Excel** para trabajar o compartir el resultado.
+
+## 4. Cómo interpretar el resultado
+
+- La barra de resumen cuenta solo los requisitos evaluables (sin rechazados ni informativos) y avisa de cuántas brechas son en requisitos **obligatorios**: son las que importan antes de decidir si se presenta una oferta.
+- Una brecha puede significar dos cosas: la empresa no lo hace, **o** no está documentado en el conocimiento cargado. Si crees que se cumple, la solución suele ser subir el documento que lo demuestra y repetir el contraste.
+- La IA no es determinista: dos ejecuciones pueden diferir en algún requisito límite. Por eso la última palabra es siempre de una persona.
+
+## 5. Cuánto cuesta
+
+Cada extracción y cada contraste hacen llamadas a la API de Anthropic, que se facturan por uso. Con el modelo por defecto, un pliego de decenas de requisitos tarda del orden de uno o dos minutos. El gasto real se consulta en la consola de Anthropic (apartado de uso). Los embeddings se calculan en local y no cuestan nada.
+
+## 6. Problemas frecuentes
+
+| Síntoma | Causa probable |
+|---|---|
+| «No se puede conectar con el backend» | El backend o Docker no están arrancados. |
+| «Sesión no válida o caducada» | Pasaron 8 horas, o el backend se reinició sin `JWT_SECRET` definido. Vuelve a iniciar sesión. |
+| «La clave de la API de Anthropic no es válida» | `LLM_API_KEY` mal copiada o vacía en `.env`; reinicia el backend. |
+| Un documento sale con 0 fragmentos o «sin texto» | Es un PDF escaneado (imagen). La aplicación no hace OCR. |
+| «Formato no admitido» | Pages, Numbers, Keynote, .doc, .xls o .ppt antiguos: expórtalos a PDF o a .docx, .xlsx, .pptx. |
+| «Ya hay requisitos / ya hay un contraste» | Repetir pide confirmación porque sustituye lo anterior. |
