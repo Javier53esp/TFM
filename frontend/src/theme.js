@@ -1,4 +1,4 @@
-// Modo claro/oscuro: se guarda la elección y, si no hay, se usa la del sistema.
+// Modo claro/oscuro: se guarda la elección; si no hay ninguna, se abre en modo claro.
 const KEY = "tfm:theme";
 
 export function initialTheme() {
@@ -6,7 +6,7 @@ export function initialTheme() {
     const saved = localStorage.getItem(KEY);
     if (saved === "light" || saved === "dark") return saved;
   } catch {}
-  return window.matchMedia?.("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  return "light";
 }
 
 export function applyTheme(theme) {
