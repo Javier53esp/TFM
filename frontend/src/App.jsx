@@ -6,6 +6,9 @@ import Conocimiento from "./pages/Conocimiento.jsx";
 import Login from "./pages/Login.jsx";
 import Usuarios from "./pages/Usuarios.jsx";
 import { Loading } from "./components/Feedback.jsx";
+import Icon from "./components/Icon.jsx";
+import Logo from "./components/Logo.jsx";
+import ThemeToggle from "./components/ThemeToggle.jsx";
 import { useAuth } from "./auth.jsx";
 
 export default function App() {
@@ -14,22 +17,36 @@ export default function App() {
   if (!user) return <Login />;
   return (
     <>
-      <header className="topbar">
-        <Link to="/" className="brand">
-          Ofertas comerciales
-        </Link>
-        <nav aria-label="Principal">
-          <NavLink to="/" end>
-            Oportunidades
-          </NavLink>
-          <NavLink to="/conocimiento">Conocimiento corporativo</NavLink>
-          {user.role === "admin" && <NavLink to="/usuarios">Usuarios</NavLink>}
-        </nav>
-        <div className="session">
-          <span>{user.name}</span>
-          <button className="link" onClick={logout}>Salir</button>
-        </div>
-      </header>
+      <div className="topbar-wrap">
+        <header className="topbar">
+          <Link to="/" className="brand">
+            <Logo />
+            <span>FICTICIA</span>
+          </Link>
+          <nav aria-label="Principal">
+            <NavLink to="/" end>
+              <Icon name="work" size={2} /> Oportunidades
+            </NavLink>
+            <NavLink to="/conocimiento">
+              <Icon name="local_library" size={2} /> Conocimiento corporativo
+            </NavLink>
+            {user.role === "admin" && (
+              <NavLink to="/usuarios">
+                <Icon name="people" size={2} /> Usuarios
+              </NavLink>
+            )}
+          </nav>
+          <div className="session">
+            <ThemeToggle />
+            <span className="user-name" title={user.name}>
+              <Icon name="person" size={2} /> {user.name}
+            </span>
+            <button className="usa-button usa-button--unstyled" onClick={logout}>
+              <Icon name="logout" size={2} /> Salir
+            </button>
+          </div>
+        </header>
+      </div>
       <main className="container">
         <Routes>
           <Route path="/" element={<Oportunidades />} />

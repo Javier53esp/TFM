@@ -36,24 +36,24 @@ export default function Usuarios() {
       <form className="card form-row" onSubmit={create}>
         <label>
           Nombre
-          <input value={form.name} onChange={set("name")} required />
+          <input className="usa-input" value={form.name} onChange={set("name")} required />
         </label>
         <label>
           Correo
-          <input type="email" value={form.email} onChange={set("email")} required />
+          <input className="usa-input" type="email" value={form.email} onChange={set("email")} required />
         </label>
         <label>
           Contraseña inicial
-          <input type="password" autoComplete="new-password" minLength={10} value={form.password} onChange={set("password")} required />
+          <input className="usa-input" type="password" autoComplete="new-password" minLength={10} value={form.password} onChange={set("password")} required />
         </label>
         <label>
           Rol
-          <select value={form.role} onChange={set("role")}>
+          <select className="usa-select" value={form.role} onChange={set("role")}>
             <option value="user">Usuario</option>
             <option value="admin">Administrador</option>
           </select>
         </label>
-        <button type="submit" disabled={action.busy}>Crear usuario</button>
+        <button className="usa-button" type="submit" disabled={action.busy}>Crear usuario</button>
       </form>
       <ErrorBanner error={action.error} />
       <ErrorBanner error={users.error} />
@@ -69,11 +69,11 @@ export default function Usuarios() {
               {u.id === me?.id && <span className="tag">Tú</span>}
             </div>
             <div className="actions">
-              <button disabled={action.busy} onClick={() => resetPassword(u)}>Cambiar contraseña</button>
-              <button disabled={action.busy} onClick={() => change(u.id, { role: u.role === "admin" ? "user" : "admin" })}>
+              <button className="usa-button" disabled={action.busy} onClick={() => resetPassword(u)}>Cambiar contraseña</button>
+              <button className="usa-button" disabled={action.busy} onClick={() => change(u.id, { role: u.role === "admin" ? "user" : "admin" })}>
                 {u.role === "admin" ? "Pasar a usuario" : "Hacer administrador"}
               </button>
-              <button disabled={action.busy} onClick={() => change(u.id, { active: !u.active })}>
+              <button className="usa-button" disabled={action.busy} onClick={() => change(u.id, { active: !u.active })}>
                 {u.active ? "Desactivar" : "Activar"}
               </button>
             </div>

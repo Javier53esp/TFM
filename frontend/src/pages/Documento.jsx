@@ -1,3 +1,5 @@
+import Icon from "../components/Icon.jsx";
+import Accordion from "../components/Accordion.jsx";
 import { useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { api } from "../api.js";
@@ -103,13 +105,13 @@ export default function Documento() {
       </p>
 
       <div className="actions">
-        <button onClick={extract} disabled={action.busy || !doc.data.text}>
+        <button className="usa-button" onClick={extract} disabled={action.busy || !doc.data.text}>
           {requirements.length ? "Volver a extraer requisitos" : "Extraer requisitos con IA"}
         </button>
-        <button onClick={assess} disabled={action.busy || active.length === 0}>
+        <button className="usa-button" onClick={assess} disabled={action.busy || active.length === 0}>
           {hasAssessments ? "Repetir contraste" : "Contrastar con el conocimiento"}
         </button>
-        <button onClick={improve} disabled={action.busy || !hasAssessments}>
+        <button className="usa-button" onClick={improve} disabled={action.busy || !hasAssessments}>
           {hasImprovements ? "Repetir propuesta de mejoras" : "Proponer mejoras de la oferta"}
         </button>
         {action.busy && <Loading text="Trabajando con la IA… puede tardar un minuto." />}
@@ -134,7 +136,7 @@ export default function Documento() {
         <div className="actions filters">
           <label>
             Estado{" "}
-            <select value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)}>
+            <select className="usa-select" value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)}>
               <option value="todos">Todos</option>
               <option value="brecha">Brecha</option>
               <option value="parcial">Parcial</option>
@@ -147,8 +149,8 @@ export default function Documento() {
             <input type="checkbox" checked={onlyMandatory} onChange={(e) => setOnlyMandatory(e.target.checked)} /> Solo obligatorios
           </label>
           <span className="muted">Mostrando {visible.length} de {requirements.length}</span>
-          <button className="secondary" disabled={action.busy} onClick={() => action.run(() => api.downloadExport(id))}>
-            Descargar Excel
+          <button className="usa-button usa-button--outline" disabled={action.busy} onClick={() => action.run(() => api.downloadExport(id))}>
+            <Icon name="file_download" size={2} /> Descargar Excel
           </button>
         </div>
       )}
@@ -216,27 +218,26 @@ function Recommendation({ rec, disabled, onEdit }) {
         <>
           <label className="block">
             Acción recomendada
-            <textarea rows={3} value={action} onChange={(e) => setAction(e.target.value)} />
+            <textarea className="usa-textarea" rows={3} value={action} onChange={(e) => setAction(e.target.value)} />
           </label>
           <label className="block">
             Borrador de texto para la oferta
-            <textarea rows={6} value={offerText} onChange={(e) => setOfferText(e.target.value)} />
+            <textarea className="usa-textarea" rows={6} value={offerText} onChange={(e) => setOfferText(e.target.value)} />
           </label>
           <div className="req-actions">
-            <button disabled={disabled} onClick={save}>Guardar</button>
-            <button className="link" onClick={() => setEditing(false)}>Cancelar</button>
+            <button className="usa-button" disabled={disabled} onClick={save}>Guardar</button>
+            <button className="usa-button usa-button--unstyled" onClick={() => setEditing(false)}>Cancelar</button>
           </div>
         </>
       ) : (
         <>
           <p>{rec.action}</p>
           {rec.offer_text && (
-            <details>
-              <summary>Borrador de texto para la oferta</summary>
+            <Accordion title={<>Borrador de texto para la oferta</>}>
               <blockquote>{rec.offer_text}</blockquote>
-            </details>
+            </Accordion>
           )}
-          <button className="link dark" disabled={disabled} onClick={() => setEditing(true)}>Editar</button>
+          <button className="usa-button usa-button--unstyled" disabled={disabled} onClick={() => setEditing(true)}>Editar</button>
         </>
       )}
     </div>
@@ -257,20 +258,19 @@ function RequirementItem({ req, assessment, recommendation, onEditRecommendation
       </div>
       <p className="req-text">{req.text}</p>
 
-      <details>
-        <summary>Cita literal del pliego</summary>
+      <Accordion title={<>Cita literal del pliego</>}>
         <blockquote>{req.source_quote || "—"}</blockquote>
-      </details>
+      </Accordion>
 
       <div className="req-actions">
-        <button className="secondary" disabled={disabled || req.review_status === "accepted"} onClick={() => onReview(req.id, "accepted")}>
+        <button className="usa-button usa-button--outline" disabled={disabled || req.review_status === "accepted"} onClick={() => onReview(req.id, "accepted")}>
           Aceptar
         </button>
-        <button className="secondary" disabled={disabled || rejected} onClick={() => onReview(req.id, "rejected")}>
+        <button className="usa-button usa-button--outline" disabled={disabled || rejected} onClick={() => onReview(req.id, "rejected")}>
           Rechazar
         </button>
         {req.review_status !== "pending" && (
-          <button className="link" disabled={disabled} onClick={() => onReview(req.id, "pending")}>
+          <button className="usa-button usa-button--unstyled" disabled={disabled} onClick={() => onReview(req.id, "pending")}>
             Dejar pendiente
           </button>
         )}
@@ -299,8 +299,7 @@ function RequirementItem({ req, assessment, recommendation, onEditRecommendation
           </div>
           <p>{assessment.justification}</p>
           {assessment.evidence.length > 0 ? (
-            <details>
-              <summary>Evidencias ({assessment.evidence.length})</summary>
+            <Accordion title={<>Evidencias ({assessment.evidence.length})</>}>
               <ul className="evidence">
                 {assessment.evidence.map((e) => (
                   <li key={e.chunk_id}>
@@ -309,7 +308,7 @@ function RequirementItem({ req, assessment, recommendation, onEditRecommendation
                   </li>
                 ))}
               </ul>
-            </details>
+            </Accordion>
           ) : (
             <p className="muted">Sin evidencias en el conocimiento corporativo.</p>
           )}

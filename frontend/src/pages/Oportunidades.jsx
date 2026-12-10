@@ -28,13 +28,13 @@ export default function Oportunidades() {
       <form className="card form-row" onSubmit={create}>
         <label>
           Nombre
-          <input value={name} onChange={(e) => setName(e.target.value)} required maxLength={200} />
+          <input className="usa-input" value={name} onChange={(e) => setName(e.target.value)} required maxLength={200} />
         </label>
         <label>
           Cliente (opcional)
-          <input value={client} onChange={(e) => setClient(e.target.value)} maxLength={200} />
+          <input className="usa-input" value={client} onChange={(e) => setClient(e.target.value)} maxLength={200} />
         </label>
-        <button type="submit" disabled={action.busy || !name.trim()}>
+        <button className="usa-button" type="submit" disabled={action.busy || !name.trim()}>
           Crear oportunidad
         </button>
       </form>
