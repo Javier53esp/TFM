@@ -58,11 +58,11 @@ export default function Conocimiento() {
         </label>
         <label>
           Título (opcional)
-          <input value={title} onChange={(e) => setTitle(e.target.value)} maxLength={200} />
+          <input className="usa-input" value={title} onChange={(e) => setTitle(e.target.value)} maxLength={200} />
         </label>
         <label>
           Categoría
-          <select value={category} onChange={(e) => setCategory(e.target.value)}>
+          <select className="usa-select" value={category} onChange={(e) => setCategory(e.target.value)}>
             {Object.entries(CATEGORIES).map(([k, v]) => (
               <option key={k} value={k}>
                 {v}
@@ -70,7 +70,7 @@ export default function Conocimiento() {
             ))}
           </select>
         </label>
-        <button type="submit" disabled={upload.busy || !file}>
+        <button className="usa-button" type="submit" disabled={upload.busy || !file}>
           Subir
         </button>
       </form>
@@ -93,7 +93,7 @@ export default function Conocimiento() {
                   · {CATEGORIES[d.category] ?? d.category} · {d.chunk_count} fragmentos
                 </span>
               </span>
-              <button className="link" onClick={() => del(d)} disabled={remove.busy}>
+              <button className="usa-button usa-button--unstyled" onClick={() => del(d)} disabled={remove.busy}>
                 Borrar
               </button>
             </li>
@@ -105,9 +105,9 @@ export default function Conocimiento() {
       <form className="card form-row" onSubmit={submitSearch}>
         <label className="grow">
           ¿Qué quieres saber de la empresa?
-          <input value={query} onChange={(e) => setQuery(e.target.value)} minLength={2} required placeholder="p. ej. experiencia en gestión documental" />
+          <input className="usa-input" value={query} onChange={(e) => setQuery(e.target.value)} minLength={2} required placeholder="p. ej. experiencia en gestión documental" />
         </label>
-        <button type="submit" disabled={search.busy || query.trim().length < 2}>
+        <button className="usa-button" type="submit" disabled={search.busy || query.trim().length < 2}>
           Buscar
         </button>
       </form>

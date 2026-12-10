@@ -48,11 +48,10 @@ frontend/src/test/ Vitest + Testing Library
 
 ## Estado (actualizar al cerrar cada bloque)
 
-Hecho: autenticación y roles; oportunidades y pliegos; extracción de requisitos con citas verificadas; conocimiento corporativo con búsqueda semántica local; contraste requisito a requisito con revisión humana; filtros y exportación a Excel; propuesta de mejoras de la oferta (5.7); Docker completo; documentación.
+Hecho: rediseño visual (USWDS, modo claro/oscuro, responsive; ver docs/arquitectura.md); autenticación y roles; oportunidades y pliegos; extracción de requisitos con citas verificadas; conocimiento corporativo con búsqueda semántica local; contraste requisito a requisito con revisión humana; filtros y exportación a Excel; propuesta de mejoras de la oferta (5.7); Docker completo; documentación.
 
 Pendiente, por orden:
-1. **Rediseño visual** de la web con un estándar de diseño que elegirá la persona (colores, tipografías, responsive). Idealmente antes de añadir pantallas nuevas, y centralizado en variables CSS.
-2. **Histórico de ofertas por cliente** (README 5.4).
-3. **Viabilidad económica** (README 5.5): el cálculo lo hace el código, no la IA.
-4. **Medición formal de calidad de la IA** con una referencia hecha por una persona (extracción: cobertura y precisión; contraste: concordancia). Ver los límites en `docs/arquitectura.md`.
-5. Capturas de pantalla para la guía, y una base de datos limpia con solo el corpus de demostración para la entrega.
+1. **Histórico de ofertas por cliente** (README 5.4).
+2. **Viabilidad económica** (README 5.5): el cálculo lo hace el código, no la IA.
+3. **Medición formal de calidad de la IA** con una referencia hecha por una persona (extracción: cobertura y precisión; contraste: concordancia). Ver los límites en `docs/arquitectura.md`.
+4. Capturas de pantalla para la guía, y una base de datos limpia con solo el corpus de demostración para la entrega.

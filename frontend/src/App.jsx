@@ -6,6 +6,8 @@ import Conocimiento from "./pages/Conocimiento.jsx";
 import Login from "./pages/Login.jsx";
 import Usuarios from "./pages/Usuarios.jsx";
 import { Loading } from "./components/Feedback.jsx";
+import Logo from "./components/Logo.jsx";
+import ThemeToggle from "./components/ThemeToggle.jsx";
 import { useAuth } from "./auth.jsx";
 
 export default function App() {
@@ -16,7 +18,8 @@ export default function App() {
     <>
       <header className="topbar">
         <Link to="/" className="brand">
-          Ofertas comerciales
+          <Logo />
+          <span>Nordhaven · Ofertas</span>
         </Link>
         <nav aria-label="Principal">
           <NavLink to="/" end>
@@ -26,8 +29,9 @@ export default function App() {
           {user.role === "admin" && <NavLink to="/usuarios">Usuarios</NavLink>}
         </nav>
         <div className="session">
+          <ThemeToggle />
           <span>{user.name}</span>
-          <button className="link" onClick={logout}>Salir</button>
+          <button className="usa-button usa-button--unstyled" onClick={logout}>Salir</button>
         </div>
       </header>
       <main className="container">
