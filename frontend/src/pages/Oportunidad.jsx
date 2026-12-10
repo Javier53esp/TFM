@@ -32,10 +32,10 @@ export default function Oportunidad() {
       <h2>Pliegos y documentos</h2>
       <div className="card">
         <label>
-          Subir un pliego (PDF)
+          Subir un pliego (PDF, Word, Excel o PowerPoint)
           <input type="file" accept="application/pdf,.pdf" onChange={onFile} disabled={action.busy} />
         </label>
-        {action.busy && <Loading text="Subiendo y leyendo el PDF…" />}
+        {action.busy && <Loading text="Subiendo y leyendo el documento…" />}
       </div>
       <ErrorBanner error={action.error} />
       <ErrorBanner error={docs.error} />

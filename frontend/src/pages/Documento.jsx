@@ -67,7 +67,7 @@ export default function Documento() {
       </p>
       <h1>{doc.data.filename}</h1>
       <p className="muted">
-        {doc.data.page_count} páginas · {doc.data.text ? `${doc.data.text.length.toLocaleString("es-ES")} caracteres de texto` : "sin texto (¿PDF escaneado?)"}
+        {doc.data.page_count > 0 ? `${doc.data.page_count} páginas · ` : ""}{doc.data.text ? `${doc.data.text.length.toLocaleString("es-ES")} caracteres de texto` : "sin texto (¿PDF escaneado?)"}
       </p>
 
       <div className="actions">

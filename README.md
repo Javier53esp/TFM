@@ -92,7 +92,7 @@ Búsqueda por significado en los documentos de la empresa, con embeddings **loca
 
 1. Con el backend arrancado, carga el corpus ficticio de ejemplo (desde la carpeta `backend`): `python -m app.ai.load_demo`
 2. En `http://localhost:8000/docs`: `GET /knowledge/search`, por ejemplo con `q = certificación ISO 27001` o `q = experiencia en gestión documental`. Devuelve los fragmentos más parecidos con su documento de origen y una puntuación.
-3. Para añadir tus propios documentos (PDF, .txt o .md): `POST /knowledge/documents`. Para borrarlos: `DELETE /knowledge/documents/{id}`.
+3. Para añadir tus propios documentos (PDF, Word, Excel, PowerPoint, .txt o .md; los formatos de Mac como Pages se exportan antes a PDF o Office): `POST /knowledge/documents`. Para borrarlos: `DELETE /knowledge/documents/{id}`.
 
 ### Contraste con el conocimiento corporativo (fase 4)
 

@@ -53,7 +53,7 @@ export default function Conocimiento() {
 
       <form className="card form-row" onSubmit={submitUpload}>
         <label>
-          Archivo (PDF, .txt o .md)
+          Archivo (PDF, Word, Excel, PowerPoint, .txt o .md)
           <input type="file" accept=".pdf,.txt,.md" onChange={(e) => setFile(e.target.files[0] ?? null)} required />
         </label>
         <label>

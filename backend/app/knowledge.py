@@ -12,12 +12,11 @@ from . import models
 from .ai.embeddings import Embedder, chunk_text, get_embedder
 from .config import settings
 from .database import get_db
-from .pdf import PdfError, extract_text
+from .readers import ReadError, read_document
 
 router = APIRouter(prefix="/knowledge", tags=["conocimiento"])
 
 Category = Literal["metodologia", "servicio", "referencia", "perfil", "certificacion", "otro"]
-TEXT_EXTENSIONS = (".txt", ".md")
 
 
 class KnowledgeDocumentOut(BaseModel):
@@ -58,15 +57,10 @@ def _out(doc: models.KnowledgeDocument) -> KnowledgeDocumentOut:
 
 
 def _read_text(filename: str, data: bytes) -> str:
-    if filename.lower().endswith(TEXT_EXTENSIONS):
-        try:
-            return data.decode("utf-8")
-        except UnicodeDecodeError as exc:
-            raise HTTPException(422, "El archivo de texto debe estar en UTF-8.") from exc
     try:
-        text, _pages = extract_text(data)
-    except PdfError as exc:
-        raise HTTPException(422, f"{exc} Se admiten PDF, .txt y .md.") from exc
+        text, _pages, _ext = read_document(filename, data)
+    except ReadError as exc:
+        raise HTTPException(422, str(exc)) from exc
     return text
 
 

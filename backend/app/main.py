@@ -14,7 +14,7 @@ from .config import settings
 from .database import Base, engine, get_db
 from .assessment import router as assessment_router
 from .knowledge import router as knowledge_router
-from .pdf import PdfError, extract_text
+from .readers import ReadError, read_document
 
 
 @asynccontextmanager
@@ -81,21 +81,22 @@ async def upload_document(
     if len(data) > max_bytes:
         raise HTTPException(413, f"El archivo supera el máximo de {settings.max_upload_mb} MB")
 
+    filename = (file.filename or "documento.pdf")[:255]
     try:
-        text, page_count = extract_text(data)
-    except PdfError as exc:
+        text, page_count, ext = read_document(filename, data)
+    except ReadError as exc:
         raise HTTPException(422, str(exc)) from exc
 
     # El archivo se guarda con un nombre generado: el nombre del usuario no se usa
     # para construir rutas (evita escrituras fuera de la carpeta de subidas).
-    stored_name = f"{uuid.uuid4().hex}.pdf"
+    stored_name = f"{uuid.uuid4().hex}{ext}"
     upload_dir = Path(settings.upload_dir)
     upload_dir.mkdir(parents=True, exist_ok=True)
     (upload_dir / stored_name).write_bytes(data)
 
     doc = models.Document(
         opportunity_id=opportunity_id,
-        filename=(file.filename or "documento.pdf")[:255],
+        filename=filename,
         stored_name=stored_name,
         size_bytes=len(data),
         page_count=page_count,
