@@ -122,9 +122,9 @@ export default function Documento() {
             <input type="checkbox" checked={onlyMandatory} onChange={(e) => setOnlyMandatory(e.target.checked)} /> Solo obligatorios
           </label>
           <span className="muted">Mostrando {visible.length} de {requirements.length}</span>
-          <a className="button" href={api.exportUrl(id)} download>
+          <button className="secondary" disabled={action.busy} onClick={() => action.run(() => api.downloadExport(id))}>
             Descargar Excel
-          </a>
+          </button>
         </div>
       )}
       <ul className="req-list">

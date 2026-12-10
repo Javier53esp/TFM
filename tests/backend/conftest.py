@@ -54,6 +54,12 @@ def _make_client(engine, tmp_path, monkeypatch):
     main.app.dependency_overrides[main.get_db] = override_db
     main.app.dependency_overrides[knowledge.get_db] = override_db
     main.app.dependency_overrides[knowledge.get_embedder_dep] = lambda: FakeEmbedder()
+    # Por defecto los tests entran como administrador; los de autenticación lo quitan.
+    from app import auth, models
+
+    main.app.dependency_overrides[auth.get_current_user] = lambda: models.User(
+        id=0, email="test@example.com", name="Test", role="admin", active=True, password_hash=""
+    )
     # Sin "with", el evento de arranque (que usa la base real) no se ejecuta.
     return TestClient(main.app), main
 
@@ -140,3 +146,13 @@ def make_pdf(text: str | None) -> bytes:
 @pytest.fixture()
 def pdf_bytes():
     return make_pdf
+
+
+@pytest.fixture()
+def auth_client(client):
+    """Cliente sin sesión: usa la autenticación real."""
+    from app import auth, main
+
+    main.app.dependency_overrides.pop(auth.get_current_user, None)
+    auth._failures.clear()
+    return client

@@ -117,6 +117,18 @@ npm run dev
 
 Abre <http://localhost:5173>. Más detalles en `frontend/README.md`.
 
+### Usuarios y roles (fase 6)
+
+Toda la API y la web exigen iniciar sesión (solo `/health` y `/auth/login` son públicos). Hay dos roles:
+**administrador** (gestiona usuarios y puede borrar conocimiento corporativo) y **usuario** (trabaja con oportunidades, requisitos y contraste).
+
+1. En tu `.env` define `ADMIN_EMAIL` y `ADMIN_PASSWORD` (mínimo 10 caracteres) y, mejor, un `JWT_SECRET` largo y aleatorio (ver `.env.example`).
+2. Reinicia el backend: si no hay ningún usuario, crea ese primer administrador. Después puedes borrar `ADMIN_PASSWORD` del `.env`.
+3. Entra en la web con ese correo y contraseña. Los administradores ven la pestaña **Usuarios** para crear usuarios, cambiar contraseñas y roles, o desactivar cuentas (la sesión de una cuenta desactivada se corta al instante).
+4. Por terminal también se puede crear un usuario: `cd backend`, `python -m app.create_user correo@ejemplo.com --role user`.
+
+Detalles: contraseñas guardadas con argon2, sesión con JWT de 8 horas, bloqueo de un minuto tras 5 intentos fallidos con el mismo correo, y siempre tiene que quedar al menos un administrador activo.
+
 ## 4. Estructura del proyecto
 
 Arquitectura modular que separa las responsabilidades de la aplicación:
@@ -195,3 +207,5 @@ Las recomendaciones generadas por la inteligencia artificial estarán sujetas a 
 
 La aplicación dispondrá de un usuario de demostración que permitirá evaluar sus principales funcionalidades sin necesidad de crear una cuenta.
 El resto de usuarios estarán en la BD con diferentes permisos según el rol.
+
+> Las credenciales no se publican en este repositorio (es público). El usuario de demostración se crea con el comando de la sección «Usuarios y roles» y sus datos se entregan por separado.
