@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { api } from "../api.js";
 import { useAction, useFetch } from "../hooks.js";
 import { ErrorBanner, Loading } from "../components/Feedback.jsx";
+import Ayuda from "../components/Ayuda.jsx";
 
 export default function Oportunidades() {
   const { data, error, loading, reload } = useFetch(() => api.listOpportunities());
@@ -26,11 +27,11 @@ export default function Oportunidades() {
     <>
       <h1>Oportunidades</h1>
       <form className="card form-row" onSubmit={create}>
-        <label className="con-ayuda" data-ayuda="Nombre con el que reconocerás esta oportunidad en la lista, por ejemplo el título de la licitación." aria-description="Nombre con el que reconocerás esta oportunidad en la lista, por ejemplo el título de la licitación.">
+        <label className="con-ayuda" aria-description="Nombre con el que reconocerás esta oportunidad en la lista, por ejemplo el título de la licitación."><Ayuda texto="Nombre con el que reconocerás esta oportunidad en la lista, por ejemplo el título de la licitación." />
           Nombre
           <input className="usa-input" value={name} onChange={(e) => setName(e.target.value)} required maxLength={200} />
         </label>
-        <label className="con-ayuda" data-ayuda="Organismo o empresa que convoca. Si dos oportunidades tienen el mismo cliente (sin distinguir mayúsculas), se muestra su histórico y la tasa de éxito." aria-description="Organismo o empresa que convoca. Si dos oportunidades tienen el mismo cliente (sin distinguir mayúsculas), se muestra su histórico y la tasa de éxito.">
+        <label className="con-ayuda" aria-description="Organismo o empresa que convoca. Si dos oportunidades tienen el mismo cliente (sin distinguir mayúsculas), se muestra su histórico y la tasa de éxito."><Ayuda texto="Organismo o empresa que convoca. Si dos oportunidades tienen el mismo cliente (sin distinguir mayúsculas), se muestra su histórico y la tasa de éxito." />
           Cliente (opcional)
           <input className="usa-input" value={client} onChange={(e) => setClient(e.target.value)} maxLength={200} />
         </label>

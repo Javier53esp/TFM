@@ -5,6 +5,7 @@ import { ErrorBanner, Loading } from "../components/Feedback.jsx";
 import HistoricoCliente from "../components/HistoricoCliente.jsx";
 import ResultadoOferta from "../components/ResultadoOferta.jsx";
 import ViabilidadEconomica from "../components/ViabilidadEconomica.jsx";
+import Ayuda from "../components/Ayuda.jsx";
 
 export default function Oportunidad() {
   const { id } = useParams();
@@ -34,7 +35,7 @@ export default function Oportunidad() {
 
       <h2>Pliegos y documentos</h2>
       <div className="card">
-        <label className="con-ayuda" data-ayuda="Documento del cliente con las condiciones de la licitación. Al subirlo se lee su texto y se abre su página, donde se extraen y contrastan los requisitos." aria-description="Documento del cliente con las condiciones de la licitación. Al subirlo se lee su texto y se abre su página, donde se extraen y contrastan los requisitos.">
+        <label className="con-ayuda" aria-description="Documento del cliente con las condiciones de la licitación. Al subirlo se lee su texto y se abre su página, donde se extraen y contrastan los requisitos."><Ayuda texto="Documento del cliente con las condiciones de la licitación. Al subirlo se lee su texto y se abre su página, donde se extraen y contrastan los requisitos." />
           Subir un pliego (PDF, Word, Excel o PowerPoint)
           <input type="file" accept="application/pdf,.pdf" onChange={onFile} disabled={action.busy} />
         </label>
@@ -61,6 +62,7 @@ export default function Oportunidad() {
       <ResultadoOferta oppId={id} />
 
       <h2>Histórico del cliente</h2>
+      <p className="muted">Aquí aparecen las demás oportunidades de este cliente, no la actual.</p>
       <HistoricoCliente oppId={id} />
 
       <h2>Viabilidad económica</h2>

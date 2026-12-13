@@ -7,6 +7,7 @@ import { useAction, useFetch } from "../hooks.js";
 import { ErrorBanner, Loading } from "../components/Feedback.jsx";
 import StatusChip, { STATUS_OPTIONS, statusText } from "../components/StatusChip.jsx";
 import SummaryBar from "../components/SummaryBar.jsx";
+import Ayuda from "../components/Ayuda.jsx";
 
 const KIND = {
   aportar_evidencia: "Aportar evidencia",
@@ -134,7 +135,7 @@ export default function Documento() {
       )}
       {requirements.length > 0 && (
         <div className="actions filters">
-          <label className="con-ayuda" data-ayuda="Filtra los requisitos por el resultado del contraste: Brecha, Parcial, Cumple, Sin evaluar o Informativo." aria-description="Filtra los requisitos por el resultado del contraste: Brecha, Parcial, Cumple, Sin evaluar o Informativo.">
+          <label className="con-ayuda" aria-description="Filtra los requisitos por el resultado del contraste: Brecha, Parcial, Cumple, Sin evaluar o Informativo."><Ayuda texto="Filtra los requisitos por el resultado del contraste: Brecha, Parcial, Cumple, Sin evaluar o Informativo." />
             Estado{" "}
             <select className="usa-select" value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)}>
               <option value="todos">Todos</option>
@@ -145,7 +146,7 @@ export default function Documento() {
               <option value="informativo">Informativo</option>
             </select>
           </label>
-          <label className="con-ayuda" data-ayuda="Muestra solo los requisitos marcados como obligatorios, que son los que más pesan en la decisión de presentarse." aria-description="Muestra solo los requisitos marcados como obligatorios, que son los que más pesan en la decisión de presentarse.">
+          <label className="con-ayuda" aria-description="Muestra solo los requisitos marcados como obligatorios, que son los que más pesan en la decisión de presentarse."><Ayuda texto="Muestra solo los requisitos marcados como obligatorios, que son los que más pesan en la decisión de presentarse." />
             <input type="checkbox" checked={onlyMandatory} onChange={(e) => setOnlyMandatory(e.target.checked)} /> Solo obligatorios
           </label>
           <span className="muted">Mostrando {visible.length} de {requirements.length}</span>
@@ -216,11 +217,11 @@ function Recommendation({ rec, disabled, onEdit }) {
       </div>
       {editing ? (
         <>
-          <label className="block con-ayuda" data-ayuda="Qué hay que hacer para cubrir la brecha (por ejemplo, subcontratar o certificarse). Es una propuesta de la IA; edítala y queda marcada como editada." aria-description="Qué hay que hacer para cubrir la brecha (por ejemplo, subcontratar o certificarse). Es una propuesta de la IA; edítala y queda marcada como editada.">
+          <label className="block con-ayuda" aria-description="Qué hay que hacer para cubrir la brecha (por ejemplo, subcontratar o certificarse). Es una propuesta de la IA; edítala y queda marcada como editada."><Ayuda texto="Qué hay que hacer para cubrir la brecha (por ejemplo, subcontratar o certificarse). Es una propuesta de la IA; edítala y queda marcada como editada." />
             Acción recomendada
             <textarea className="usa-textarea" rows={3} value={action} onChange={(e) => setAction(e.target.value)} />
           </label>
-          <label className="block con-ayuda" data-ayuda="Texto propuesto para la oferta. Lo que no consta en el conocimiento aparece como [COMPLETAR: …] para que lo rellenes tú." aria-description="Texto propuesto para la oferta. Lo que no consta en el conocimiento aparece como [COMPLETAR: …] para que lo rellenes tú.">
+          <label className="block con-ayuda" aria-description="Texto propuesto para la oferta. Lo que no consta en el conocimiento aparece como [COMPLETAR: …] para que lo rellenes tú."><Ayuda texto="Texto propuesto para la oferta. Lo que no consta en el conocimiento aparece como [COMPLETAR: …] para que lo rellenes tú." />
             Borrador de texto para la oferta
             <textarea className="usa-textarea" rows={6} value={offerText} onChange={(e) => setOfferText(e.target.value)} />
           </label>
@@ -281,7 +282,7 @@ function RequirementItem({ req, assessment, recommendation, onEditRecommendation
           <div className="assessment-head">
             <StatusChip status={assessment.status} />
             {assessment.human_modified && <span className="tag">Corregido por una persona</span>}
-            <label className="inline con-ayuda" data-ayuda="Corrige el veredicto de la IA para este requisito. Queda marcado como corregido por una persona." aria-description="Corrige el veredicto de la IA para este requisito. Queda marcado como corregido por una persona.">
+            <label className="inline con-ayuda" aria-description="Corrige el veredicto de la IA para este requisito. Queda marcado como corregido por una persona."><Ayuda texto="Corrige el veredicto de la IA para este requisito. Queda marcado como corregido por una persona." />
               Cambiar a
               <select
                 value={assessment.status}

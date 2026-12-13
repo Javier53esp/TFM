@@ -33,6 +33,7 @@ describe("página de oportunidad: histórico y viabilidad", () => {
     backend();
     renderAt("/oportunidades/1", <Oportunidad />, "/oportunidades/:id");
     expect(await screen.findByText("Oferta previa")).toBeInTheDocument();
+    expect(screen.getByText(/no la actual/)).toBeInTheDocument();
     expect(screen.getByText("50 %")).toBeInTheDocument();
     await userEvent.click(screen.getByRole("button", { name: /Ver textos reutilizables/ }));
     expect(await screen.findByText("Texto previo")).toBeInTheDocument();
@@ -48,8 +49,8 @@ describe("página de oportunidad: histórico y viabilidad", () => {
     backend();
     renderAt("/oportunidades/1", <Oportunidad />, "/oportunidades/:id");
     const importe = await screen.findByLabelText("Importe ofertado (€)");
-    expect(importe.closest("label")).toHaveAttribute("data-ayuda", expect.stringContaining("no se rellena con el cálculo"));
-    expect((await screen.findByLabelText("Precio de la oferta (€)")).closest("label")).toHaveAttribute("data-ayuda");
+    expect(importe.closest("label").querySelector(".ayuda")).toHaveAttribute("data-ayuda", expect.stringContaining("no se rellena con el cálculo"));
+    expect((await screen.findByLabelText("Precio de la oferta (€)")).closest("label").querySelector(".ayuda")).toHaveAttribute("data-ayuda");
   });
 
   it("guarda el estado de la oferta", async () => {
