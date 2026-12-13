@@ -4,7 +4,7 @@ Cómo se trabaja con la aplicación, de principio a fin. Dentro de la web hay un
 
 ## 1. Iniciar sesión
 
-Entra con el correo y la contraseña que te hayan dado. La sesión dura 8 horas; si caduca, la aplicación te devuelve a la pantalla de inicio de sesión. Si falla cinco veces seguidas con el mismo correo, el acceso se bloquea un minuto.
+La pantalla de inicio de sesión tiene, a un lado, una breve explicación de qué hace la aplicación y, al otro, el formulario. Entra con el correo y la contraseña que te hayan dado. La sesión dura 8 horas; si caduca, la aplicación te devuelve a la pantalla de inicio de sesión. Si falla cinco veces seguidas con el mismo correo, el acceso se bloquea un minuto.
 
 Los **administradores** ven además la pestaña **Usuarios**, donde crean cuentas, cambian contraseñas y roles, o desactivan cuentas.
 
