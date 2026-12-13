@@ -14,6 +14,8 @@ La pantalla de inicio de sesión tiene, a un lado, una breve explicación de qu�
 
 Los **administradores** ven además la pestaña **Usuarios**, donde crean cuentas, cambian contraseñas y roles, o desactivan cuentas.
 
+![Pestaña Usuarios con el formulario para crear una cuenta](img/11_usuarios.png)
+
 ## 2. Cargar el conocimiento de la empresa (una vez, y cuando cambie)
 
 Pestaña **Conocimiento corporativo**. Sube los documentos que describen lo que la empresa sabe hacer: metodologías, servicios, referencias de proyectos, perfiles del equipo, certificaciones, solvencia.
@@ -58,6 +60,8 @@ La barra de resumen y la revisión global quedan al principio de la página del 
 Con el contraste hecho, pulsa **Proponer mejoras de la oferta**. La IA añade:
 - Bajo cada requisito en **brecha** o **parcial**, una **mejora propuesta**: el tipo (aportar evidencia, comprometerse en la oferta, alianza o subcontratación, incorporar un recurso, o riesgo sin solución clara), el **riesgo**, la acción concreta y un **borrador de texto** para la oferta. Puedes editarlo con **Editar**.
 - Una **revisión global** con el resumen de viabilidad, posibles incoherencias y posibles elementos diferenciales.
+
+![Requisito en brecha con su mejora propuesta: tipo, riesgo, acción y borrador de texto desplegable](img/10_mejora_propuesta.png)
 
 Son borradores: donde falta información verás `[COMPLETAR: ...]`, y lo que la empresa aún no tiene se presenta como algo por hacer. Revísalos siempre antes de usarlos. Si repites el contraste, la propuesta anterior se borra, porque dependía de él. El Excel incluye estas columnas y una hoja «Revisión global».
 
