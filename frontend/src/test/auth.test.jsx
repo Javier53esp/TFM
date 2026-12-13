@@ -35,6 +35,13 @@ describe("sesión", () => {
     expect(calls).toHaveLength(0);
   });
 
+  it("el login explica de qué trata la aplicación", async () => {
+    mockBackend({});
+    renderApp();
+    expect(await screen.findByText("Extrae los requisitos del pliego")).toBeInTheDocument();
+    expect(screen.getByText("Propone mejoras de la oferta")).toBeInTheDocument();
+  });
+
   it("inicia sesión, guarda el token y manda la cabecera Authorization", async () => {
     const { calls, fetchMock } = mockBackend({
       "POST /auth/login": { access_token: "tok123", token_type: "bearer", user: ana },

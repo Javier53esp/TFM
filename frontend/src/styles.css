@@ -193,9 +193,24 @@ blockquote { margin: 0.4rem 0; padding: 0.4rem 0.8rem; border-left: 4px solid va
 .bar-sin_evaluar { background: var(--none-bar); }
 .summary-chips { display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: center; margin-top: 0.6rem; }
 
-.login { max-width: 26rem; }
-.login-brand { display: flex; align-items: center; gap: 0.75rem; margin-top: var(--space-4); }
-.login-brand h1 { margin: 0; }
+.login-split { display: grid; grid-template-columns: 1.15fr 1fr; min-height: 100vh; }
+.login-hero { background: var(--brand); color: #fff; padding: var(--space-4) clamp(1.5rem, 5vw, 4rem); display: flex; flex-direction: column; justify-content: center; gap: var(--space-3); }
+.login-hero h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); line-height: 1.2; margin: 0; max-width: 30ch; }
+.login-brand { display: flex; align-items: center; gap: 0.75rem; }
+.login-brand h1 { margin: 0; font-size: 1.1rem; }
+.login-lead, .login-features span { color: #c9d6e8; }
+.login-lead { font-size: 1.1rem; margin: 0; max-width: 52ch; }
+.login-features { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-2); }
+.login-features b, .login-features span { display: block; }
+.login-features li { border-left: 3px solid var(--brand-accent); padding-left: 0.8rem; }
+.login-principle { color: #c9d6e8; font-size: 0.9rem; margin: 0; max-width: 52ch; }
+.login-access { padding: var(--space-4) clamp(1.5rem, 5vw, 4rem); display: flex; flex-direction: column; justify-content: center; }
+.login-access .form { max-width: 26rem; width: 100%; margin: 0 auto; }
+.login-note { max-width: 26rem; margin: var(--space-2) auto 0; color: var(--muted); font-size: 0.9rem; text-align: center; }
+@media (max-width: 55em) {
+  .login-split { grid-template-columns: 1fr; }
+  .login-access { order: -1; padding-bottom: var(--space-2); }
+}
 .recommendation { margin-top: 0.75rem; padding: 0.75rem; border-left: 4px solid var(--primary); background: var(--bg); border-radius: var(--radius); }
 .review h2 { margin-top: 0; }
 .review h3 { font-size: 1.05rem; margin-bottom: 0.25rem; }
@@ -220,7 +235,7 @@ blockquote { margin: 0.4rem 0; padding: 0.4rem 0.8rem; border-left: 4px solid va
   .container { padding-left: var(--space-3); padding-right: var(--space-3); }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
-.login-toggle { display: flex; justify-content: flex-end; margin-top: var(--space-2); }
+.login-toggle { display: flex; justify-content: flex-end; margin-bottom: var(--space-2); }
 .login-toggle .theme-toggle { color: var(--text); border: 1px solid var(--input-border); }
 .login-toggle .theme-toggle:hover { background: var(--line); }
 .login-toggle .theme-toggle:focus-visible { outline-color: var(--focus); }
