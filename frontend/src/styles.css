@@ -274,3 +274,6 @@ label.con-ayuda::before {
   font-size: 0.85rem; font-weight: 400; line-height: 1.35; opacity: 0; visibility: hidden; pointer-events: none; transition: opacity 0.15s;
 }
 label.con-ayuda:hover::before, label.con-ayuda:focus-within::before { opacity: 1; visibility: visible; }
+label.con-ayuda { padding-right: 1.5rem; }
+label.con-ayuda.inline { padding-right: 0; }
+label.con-ayuda.inline::after { position: static; flex: none; }

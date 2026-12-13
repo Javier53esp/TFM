@@ -49,7 +49,7 @@ describe("página de oportunidad: histórico y viabilidad", () => {
     renderAt("/oportunidades/1", <Oportunidad />, "/oportunidades/:id");
     const importe = await screen.findByLabelText("Importe ofertado (€)");
     expect(importe.closest("label")).toHaveAttribute("data-ayuda", expect.stringContaining("no se rellena con el cálculo"));
-    expect(screen.getByLabelText("Precio de la oferta (€)").closest("label")).toHaveAttribute("data-ayuda");
+    expect((await screen.findByLabelText("Precio de la oferta (€)")).closest("label")).toHaveAttribute("data-ayuda");
   });
 
   it("guarda el estado de la oferta", async () => {

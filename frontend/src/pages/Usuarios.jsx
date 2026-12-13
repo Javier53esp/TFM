@@ -34,19 +34,19 @@ export default function Usuarios() {
     <>
       <h1>Usuarios</h1>
       <form className="card form-row" onSubmit={create}>
-        <label>
+        <label className="con-ayuda" data-ayuda="Nombre que se mostrará en la aplicación." aria-description="Nombre que se mostrará en la aplicación.">
           Nombre
           <input className="usa-input" value={form.name} onChange={set("name")} required />
         </label>
-        <label>
+        <label className="con-ayuda" data-ayuda="Se usa para iniciar sesión. Debe ser único." aria-description="Se usa para iniciar sesión. Debe ser único.">
           Correo
           <input className="usa-input" type="email" value={form.email} onChange={set("email")} required />
         </label>
-        <label>
+        <label className="con-ayuda" data-ayuda="Mínimo 10 caracteres. Entrégasela a la persona por un canal privado; puede cambiarse después." aria-description="Mínimo 10 caracteres. Entrégasela a la persona por un canal privado; puede cambiarse después.">
           Contraseña inicial
           <input className="usa-input" type="password" autoComplete="new-password" minLength={10} value={form.password} onChange={set("password")} required />
         </label>
-        <label>
+        <label className="con-ayuda" data-ayuda="Usuario: trabaja con oportunidades, requisitos y contraste. Administrador: además gestiona usuarios y puede borrar conocimiento." aria-description="Usuario: trabaja con oportunidades, requisitos y contraste. Administrador: además gestiona usuarios y puede borrar conocimiento.">
           Rol
           <select className="usa-select" value={form.role} onChange={set("role")}>
             <option value="user">Usuario</option>

@@ -34,7 +34,7 @@ export default function Oportunidad() {
 
       <h2>Pliegos y documentos</h2>
       <div className="card">
-        <label>
+        <label className="con-ayuda" data-ayuda="Documento del cliente con las condiciones de la licitación. Al subirlo se lee su texto y se abre su página, donde se extraen y contrastan los requisitos." aria-description="Documento del cliente con las condiciones de la licitación. Al subirlo se lee su texto y se abre su página, donde se extraen y contrastan los requisitos.">
           Subir un pliego (PDF, Word, Excel o PowerPoint)
           <input type="file" accept="application/pdf,.pdf" onChange={onFile} disabled={action.busy} />
         </label>
