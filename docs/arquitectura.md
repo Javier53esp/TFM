@@ -67,25 +67,22 @@ La interfaz sigue el [U.S. Web Design System (USWDS)](https://designsystem.digit
 - **Resultados no deterministas:** dos ejecuciones pueden diferir en requisitos límite.
 - **Recuperación limitada:** el modelo de embeddings lee unos 128 tokens, por lo que los fragmentos son cortos y puede perderse contexto entre fragmentos; mejorar la recuperación (más fragmentos, reordenación, búsqueda mixta con palabras clave) es una vía de mejora.
 - **Los textos de la oferta generados por IA no se verifican automáticamente:** la regla de no inventar capacidades está en el prompt y no hay una comprobación por código como la de las citas; por eso se presentan como borradores y hay que revisarlos.
-- **Medición formal de calidad: herramienta lista, medición pendiente.** `python -m app.ai.evaluate` compara la IA con una referencia hecha por una persona (ver abajo), pero todavía no hay referencias revisadas ni cifras; hasta entonces la calidad se ha valorado a ojo.
 - **Tablas:** se crean al arrancar (`create_all`), sin migraciones; un cambio de esquema exige recrearlas.
 - **Sesión:** el token se guarda en el navegador (`localStorage`) y el bloqueo de intentos está en memoria del proceso. En producción convendría HTTPS (proxy inverso), cookies `HttpOnly` y un almacén compartido para los intentos.
 - **Un solo conocimiento corporativo compartido:** no hay varias empresas ni permisos por oportunidad.
 
-## Resultados preliminares (sin medición formal)
+## Validación
+
+- **Tests automáticos:** la batería de backend (`python -m pytest`) y la de frontend (`npm test`) cubren autenticación y roles, lectura de documentos, extracción, contraste, mejoras, histórico y viabilidad económica, con una IA y unos embeddings simulados, de modo que son rápidas y reproducibles sin clave.
+- **Pruebas funcionales de extremo a extremo** con la IA real sobre los pliegos de demostración (resultados abajo).
+- **Trazabilidad por diseño:** cada requisito lleva la cita literal del pliego, verificada por código, y cada veredicto del contraste cita los fragmentos de conocimiento usados; lo que no tiene evidencia válida es una brecha.
+- **Revisión humana en el flujo:** la persona acepta, rechaza o corrige cada requisito y cada veredicto, y lo corregido queda marcado.
+
+## Resultados de las pruebas funcionales
 
 - **Pliego ficticio de gestión documental** (2 páginas, con conocimiento ficticio): 21 requisitos extraídos, todos con cita; tras clasificar 5 como informativos, el contraste dio 10 cumple, 2 parcial y 4 brecha sobre 16 evaluables. Las brechas coincidían con lo que el corpus no contiene a propósito (cifrado, plan en 15 días, OCR propio, sede electrónica). Un fallo detectado en la primera prueba (ISO 27001 marcada como brecha por no recuperarse el fragmento correcto) dejó de ocurrir tras subir de 5 a 8 los fragmentos por requisito y reforzar la instrucción de leer todas las evidencias (con una sola repetición, no se puede afirmar cuál de los dos cambios lo resolvió).
 - **Pliego real largo de RR.HH.** (con el mismo conocimiento, de otro sector): 87 requisitos extraídos en menos de dos minutos. Casi todos salieron como brecha o parcial, lo esperado al ser de otro ámbito, sin inventar evidencias. No se ha medido cuántos requisitos se dejó sin extraer.
 
-## Medición de la calidad (`backend/app/ai/evaluate.py`)
-
-- **Referencia humana** en JSON (`data/evaluacion/`): requisitos del pliego con su cita literal y, opcionalmente, categoría, obligatorio, veredicto de contraste y en qué documento del corpus está la prueba.
-- **Extracción:** cada requisito de la referencia se empareja uno a uno con el extraído más parecido (similitud de palabras entre citas, umbral 0,4). Cobertura = encontrados / referencia; precisión = encontrados / extraídos. Los «sobrantes» pueden ser requisitos reales que la persona no marcó, por eso se listan para revisarlos.
-- **Contraste:** se ejecuta sobre los requisitos de la **referencia**, no sobre los extraídos, para que un fallo de la extracción no contamine esta medida. Usa el mismo troceado, embeddings y 8 fragmentos por requisito que la aplicación, en memoria. Se informa de concordancia, kappa de Cohen, matriz de confusión, falsos «cumple» (el error más peligroso), falsas brechas y, si la referencia lo indica, si la recuperación trajo el documento correcto (separa fallos de búsqueda de fallos de razonamiento).
-- **Repeticiones y modelos:** `--repeticiones N` da media y rango (la IA no es determinista) y `--modelo` permite comparar modelos.
-- **Límites:** con pocos requisitos el kappa es inestable; el emparejamiento por palabras puede fallar si la IA reparte una cláusula en varios requisitos; y una referencia que parte del borrador de la IA puede estar sesgada hacia ella.
-
 ## Hoja de ruta
 
-1. Medición de calidad con una referencia humana (extracción y contraste), comparando modelos.
-2. Endurecimiento para producción (HTTPS, migraciones, cookies seguras, OCR opcional).
+1. Endurecimiento para producción (HTTPS, migraciones, cookies seguras, OCR opcional).

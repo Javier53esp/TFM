@@ -126,8 +126,6 @@ Pide correo y contraseña de un usuario existente. Más detalles de los datos en
 
 Desde la raíz, sin Docker ni clave de API (usan una IA y unos embeddings simulados): `python -m pytest` (backend) y `cd frontend; npm test` (frontend). Para ejecutar los de backend contra una PostgreSQL real, definir `TEST_DATABASE_URL` (esa base se vacía en cada test: no uses la de desarrollo).
 
-Medición de la calidad de la IA frente a una referencia humana (necesita la clave de la API): `python -m app.ai.evaluate --help` desde `backend`; ver [data/evaluacion/README.md](data/evaluacion/README.md).
-
 ### 3.6. Guía de uso, despliegue y arquitectura
 
 - [docs/despliegue.md](docs/despliegue.md): cómo publicar la aplicación en un servidor con HTTPS y actualizarla.

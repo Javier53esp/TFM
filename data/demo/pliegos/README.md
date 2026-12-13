@@ -1,6 +1,6 @@
 # Pliegos públicos de prueba
 
-Pliegos de prescripciones técnicas de contratos públicos de TI, descargados de plataformas de contratación pública. Sirven para probar la extracción de texto y, en la fase 2, para medir la extracción de requisitos con IA.
+Pliegos de prescripciones técnicas de contratos públicos de TI, descargados de plataformas de contratación pública. Sirven para probar la extracción de texto y y la extracción de requisitos con IA.
 
 | Archivo | Páginas | Tema |
 |---|---|---|
@@ -12,4 +12,3 @@ Pliegos de prescripciones técnicas de contratos públicos de TI, descargados de
 
 Todos tienen texto seleccionable (no son escaneados). Son documentos públicos; no añadir aquí documentación interna ni confidencial.
 
-Pendiente: marcar a mano los requisitos de cada pliego (archivo de referencia) para evaluar la extracción. La herramienta y el formato están en [`data/evaluacion/`](../../evaluacion/README.md).
