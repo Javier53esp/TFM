@@ -54,15 +54,15 @@ export default function Conocimiento() {
       <p className="muted">Documentos de la empresa (metodologías, servicios, referencias, perfiles, certificaciones). Se usan para contrastar los requisitos de los pliegos.</p>
 
       <form className="card form-row" onSubmit={submitUpload}>
-        <label>
+        <label className="con-ayuda" data-ayuda="Documento de la empresa (metodologías, servicios, referencias, perfiles, certificaciones). Se divide en fragmentos y se indexa en el servidor; la IA solo ve los fragmentos relevantes." aria-description="Documento de la empresa (metodologías, servicios, referencias, perfiles, certificaciones). Se divide en fragmentos y se indexa en el servidor; la IA solo ve los fragmentos relevantes.">
           Archivo (PDF, Word, Excel, PowerPoint, .txt o .md)
           <input type="file" accept=".pdf,.txt,.md" onChange={(e) => setFile(e.target.files[0] ?? null)} required />
         </label>
-        <label>
+        <label className="con-ayuda" data-ayuda="Nombre para reconocer el documento. Si lo dejas vacío se usa el nombre del archivo." aria-description="Nombre para reconocer el documento. Si lo dejas vacío se usa el nombre del archivo.">
           Título (opcional)
           <input className="usa-input" value={title} onChange={(e) => setTitle(e.target.value)} maxLength={200} />
         </label>
-        <label>
+        <label className="con-ayuda" data-ayuda="Tipo de documento corporativo. Sirve para clasificarlo y filtrar." aria-description="Tipo de documento corporativo. Sirve para clasificarlo y filtrar.">
           Categoría
           <select className="usa-select" value={category} onChange={(e) => setCategory(e.target.value)}>
             {Object.entries(CATEGORIES).map(([k, v]) => (
@@ -107,7 +107,7 @@ export default function Conocimiento() {
 
       <h2>Búsqueda por significado</h2>
       <form className="card form-row" onSubmit={submitSearch}>
-        <label className="grow">
+        <label className="grow con-ayuda" data-ayuda="Búsqueda por significado, no por palabras exactas. Importa el orden de los resultados, no el porcentaje." aria-description="Búsqueda por significado, no por palabras exactas. Importa el orden de los resultados, no el porcentaje.">
           ¿Qué quieres saber de la empresa?
           <input className="usa-input" value={query} onChange={(e) => setQuery(e.target.value)} minLength={2} required placeholder="p. ej. experiencia en gestión documental" />
         </label>

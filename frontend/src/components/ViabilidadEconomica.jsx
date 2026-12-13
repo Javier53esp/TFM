@@ -58,17 +58,17 @@ export default function ViabilidadEconomica({ oppId }) {
         {form.lines.length === 0 && <p className="muted">Aún no hay costes. Añade el primero.</p>}
         {form.lines.map((l, n) => (
           <div className="form-row" key={n}>
-            <label>
+            <label className="con-ayuda" data-ayuda="Qué cuesta: por ejemplo, «Consultor sénior, 120 h» o «Licencias de software»." aria-description="Qué cuesta: por ejemplo, «Consultor sénior, 120 h» o «Licencias de software».">
               Concepto
               <input className="usa-input" value={l.concept} required maxLength={200} onChange={(e) => setLine(n, { concept: e.target.value })} />
             </label>
-            <label>
+            <label className="con-ayuda" data-ayuda="Categoría del coste. Sirve para ver cuánto pesa cada tipo en el coste total." aria-description="Categoría del coste. Sirve para ver cuánto pesa cada tipo en el coste total.">
               Tipo
               <select className="usa-select" value={l.category} onChange={(e) => setLine(n, { category: e.target.value })}>
                 {Object.entries(CATEGORIAS).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
               </select>
             </label>
-            <label>
+            <label className="con-ayuda" data-ayuda="Coste total de esta línea, en euros, sin margen." aria-description="Coste total de esta línea, en euros, sin margen.">
               Importe (€)
               <input className="usa-input" type="number" min="0" step="0.01" required value={l.amount} onChange={(e) => setLine(n, { amount: e.target.value })} />
             </label>
@@ -82,16 +82,16 @@ export default function ViabilidadEconomica({ oppId }) {
         </button>
         <h3>Precio y márgenes</h3>
         <div className="form-row">
-          <label>Precio de la oferta (€)
+          <label className="con-ayuda" data-ayuda="Precio al que piensas ofertar. Con él se calculan el margen, los escenarios y el veredicto. Es independiente del importe ofertado del estado de la oferta." aria-description="Precio al que piensas ofertar. Con él se calculan el margen, los escenarios y el veredicto. Es independiente del importe ofertado del estado de la oferta.">Precio de la oferta (€)
             <input className="usa-input" type="number" min="0" step="0.01" value={form.price} onChange={(e) => setForm({ ...form, price: e.target.value })} />
           </label>
-          <label>Imprevistos (% sobre costes)
+          <label className="con-ayuda" data-ayuda="Colchón para sobrecostes, como porcentaje de los costes directos. Se suma al coste total." aria-description="Colchón para sobrecostes, como porcentaje de los costes directos. Se suma al coste total.">Imprevistos (% sobre costes)
             <input className="usa-input" type="number" min="0" max="100" step="0.1" value={form.contingency} onChange={(e) => setForm({ ...form, contingency: e.target.value })} />
           </label>
-          <label>Margen objetivo (%)
+          <label className="con-ayuda" data-ayuda="Margen que quieres conseguir sobre el precio. Con margen igual o superior, el veredicto es «Viable» y se calcula el precio necesario para alcanzarlo." aria-description="Margen que quieres conseguir sobre el precio. Con margen igual o superior, el veredicto es «Viable» y se calcula el precio necesario para alcanzarlo.">Margen objetivo (%)
             <input className="usa-input" type="number" min="0" max="99" step="0.1" value={form.target} onChange={(e) => setForm({ ...form, target: e.target.value })} />
           </label>
-          <label>Margen mínimo (%)
+          <label className="con-ayuda" data-ayuda="Margen por debajo del cual la oferta no compensa. Entre el mínimo y el objetivo, el veredicto es «Ajustada»; por debajo del mínimo, «No viable». No puede superar al objetivo." aria-description="Margen por debajo del cual la oferta no compensa. Entre el mínimo y el objetivo, el veredicto es «Ajustada»; por debajo del mínimo, «No viable». No puede superar al objetivo.">Margen mínimo (%)
             <input className="usa-input" type="number" min="0" max="99" step="0.1" value={form.min} onChange={(e) => setForm({ ...form, min: e.target.value })} />
           </label>
         </div>

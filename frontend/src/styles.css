@@ -260,3 +260,20 @@ blockquote { margin: 0.4rem 0; padding: 0.4rem 0.8rem; border-left: 4px solid va
 .usa-process-list__item p { max-width: 46rem; }
 code { font-size: 0.9em; background: var(--none-bg); color: var(--none); padding: 0.05rem 0.3rem; border-radius: var(--radius); }
 @media (max-width: 80em) { .theme-toggle-label { display: none; } }
+
+/* Ayuda contextual: una «i» junto al campo con la explicación al pasar el ratón o enfocar */
+label.con-ayuda { position: relative; }
+label.con-ayuda::after {
+  content: "i"; position: absolute; top: 0; right: 0; width: 1.15rem; height: 1.15rem; box-sizing: border-box;
+  display: flex; align-items: center; justify-content: center; border: 1px solid var(--muted); border-radius: 50%;
+  color: var(--muted); background: var(--card); font-size: 0.75rem; font-style: italic; font-weight: 700; cursor: help;
+}
+label.con-ayuda::before {
+  content: attr(data-ayuda); position: absolute; bottom: 100%; right: 0; z-index: 20; width: max-content; max-width: min(20rem, 80vw);
+  margin-bottom: 0.3rem; padding: 0.5rem 0.75rem; border-radius: var(--radius); background: var(--text); color: var(--bg);
+  font-size: 0.85rem; font-weight: 400; line-height: 1.35; opacity: 0; visibility: hidden; pointer-events: none; transition: opacity 0.15s;
+}
+label.con-ayuda:hover::before, label.con-ayuda:focus-within::before { opacity: 1; visibility: visible; }
+label.con-ayuda { padding-right: 1.5rem; }
+label.con-ayuda.inline { padding-right: 0; }
+label.con-ayuda.inline::after { position: static; flex: none; }
