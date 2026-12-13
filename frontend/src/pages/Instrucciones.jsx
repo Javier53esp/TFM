@@ -81,7 +81,8 @@ export default function Instrucciones() {
           <p>
             En <Link to="/">Oportunidades</Link>, crea una con su nombre y cliente, ábrela y sube el pliego.
             Después, <strong>pulsa el nombre del pliego</strong> en la lista de documentos: ahí se abre su página, donde están la extracción
-            de requisitos, el contraste y la propuesta de mejoras.
+            de requisitos, el contraste y la propuesta de mejoras. En los campos de <em>Estado de la oferta</em> y <em>Viabilidad económica</em>
+            verás una <strong>«i»</strong>: pasa el ratón por el campo para leer qué significa.
           </p>
         </li>
         <li className="usa-process-list__item">
