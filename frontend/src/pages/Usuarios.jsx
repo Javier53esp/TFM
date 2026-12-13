@@ -3,6 +3,7 @@ import { api } from "../api.js";
 import { useAuth } from "../auth.jsx";
 import { ErrorBanner, Loading } from "../components/Feedback.jsx";
 import { useAction, useFetch } from "../hooks.js";
+import Ayuda from "../components/Ayuda.jsx";
 
 const ROLE = { admin: "Administrador", user: "Usuario" };
 
@@ -34,19 +35,19 @@ export default function Usuarios() {
     <>
       <h1>Usuarios</h1>
       <form className="card form-row" onSubmit={create}>
-        <label className="con-ayuda" data-ayuda="Nombre que se mostrará en la aplicación." aria-description="Nombre que se mostrará en la aplicación.">
+        <label className="con-ayuda" aria-description="Nombre que se mostrará en la aplicación."><Ayuda texto="Nombre que se mostrará en la aplicación." />
           Nombre
           <input className="usa-input" value={form.name} onChange={set("name")} required />
         </label>
-        <label className="con-ayuda" data-ayuda="Se usa para iniciar sesión. Debe ser único." aria-description="Se usa para iniciar sesión. Debe ser único.">
+        <label className="con-ayuda" aria-description="Se usa para iniciar sesión. Debe ser único."><Ayuda texto="Se usa para iniciar sesión. Debe ser único." />
           Correo
           <input className="usa-input" type="email" value={form.email} onChange={set("email")} required />
         </label>
-        <label className="con-ayuda" data-ayuda="Mínimo 10 caracteres. Entrégasela a la persona por un canal privado; puede cambiarse después." aria-description="Mínimo 10 caracteres. Entrégasela a la persona por un canal privado; puede cambiarse después.">
+        <label className="con-ayuda" aria-description="Mínimo 10 caracteres. Entrégasela a la persona por un canal privado; puede cambiarse después."><Ayuda texto="Mínimo 10 caracteres. Entrégasela a la persona por un canal privado; puede cambiarse después." />
           Contraseña inicial
           <input className="usa-input" type="password" autoComplete="new-password" minLength={10} value={form.password} onChange={set("password")} required />
         </label>
-        <label className="con-ayuda" data-ayuda="Usuario: trabaja con oportunidades, requisitos y contraste. Administrador: además gestiona usuarios y puede borrar conocimiento." aria-description="Usuario: trabaja con oportunidades, requisitos y contraste. Administrador: además gestiona usuarios y puede borrar conocimiento.">
+        <label className="con-ayuda" aria-description="Usuario: trabaja con oportunidades, requisitos y contraste. Administrador: además gestiona usuarios y puede borrar conocimiento."><Ayuda texto="Usuario: trabaja con oportunidades, requisitos y contraste. Administrador: además gestiona usuarios y puede borrar conocimiento." />
           Rol
           <select className="usa-select" value={form.role} onChange={set("role")}>
             <option value="user">Usuario</option>

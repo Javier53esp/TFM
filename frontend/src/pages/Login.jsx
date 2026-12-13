@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useAuth } from "../auth.jsx";
 import { ErrorBanner } from "../components/Feedback.jsx";
 import { useAction } from "../hooks.js";
+import Ayuda from "../components/Ayuda.jsx";
 
 const FEATURES = [
   ["Extrae los requisitos del pliego", "Cada requisito con su cita textual, verificada por código."],
@@ -46,11 +47,11 @@ export default function Login() {
         <div className="login-toggle"><ThemeToggle /></div>
         <form className="card form" onSubmit={submit}>
           <h2>Iniciar sesión</h2>
-          <label className="con-ayuda" data-ayuda="El correo con el que se creó tu cuenta." aria-description="El correo con el que se creó tu cuenta.">
+          <label className="con-ayuda" aria-description="El correo con el que se creó tu cuenta."><Ayuda texto="El correo con el que se creó tu cuenta." />
             Correo
             <input className="usa-input" type="email" autoComplete="username" value={email} onChange={(e) => setEmail(e.target.value)} required />
           </label>
-          <label className="con-ayuda" data-ayuda="No hay registro propio: si no la recuerdas, pide a un administrador que te cree o cambie la contraseña." aria-description="No hay registro propio: si no la recuerdas, pide a un administrador que te cree o cambie la contraseña.">
+          <label className="con-ayuda" aria-description="No hay registro propio: si no la recuerdas, pide a un administrador que te cree o cambie la contraseña."><Ayuda texto="No hay registro propio: si no la recuerdas, pide a un administrador que te cree o cambie la contraseña." />
             Contraseña
             <input className="usa-input" type="password" autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} required />
           </label>
