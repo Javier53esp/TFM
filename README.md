@@ -128,8 +128,9 @@ Desde la raíz, sin Docker ni clave de API (usan una IA y unos embeddings simula
 
 Medición de la calidad de la IA frente a una referencia humana (necesita la clave de la API): `python -m app.ai.evaluate --help` desde `backend`; ver [data/evaluacion/README.md](data/evaluacion/README.md).
 
-### 3.6. Guía de uso y arquitectura
+### 3.6. Guía de uso, despliegue y arquitectura
 
+- [docs/despliegue.md](docs/despliegue.md): cómo publicar la aplicación en un servidor con HTTPS y actualizarla.
 - [docs/guia_de_uso.md](docs/guia_de_uso.md): cómo se trabaja con la aplicación paso a paso.
 - [docs/arquitectura.md](docs/arquitectura.md): componentes, flujo de datos, decisiones de diseño, límites conocidos y hoja de ruta.
 - [docs/propuesta_MVP.md](docs/propuesta_MVP.md): plan original del producto mínimo.
