@@ -80,6 +80,8 @@ export default function Instrucciones() {
           <h3 className="usa-process-list__heading">Crea una oportunidad y sube el pliego</h3>
           <p>
             En <Link to="/">Oportunidades</Link>, crea una con su nombre y cliente, ábrela y sube el pliego.
+            Después, <strong>pulsa el nombre del pliego</strong> en la lista de documentos: ahí se abre su página, donde están la extracción
+            de requisitos, el contraste y la propuesta de mejoras.
           </p>
         </li>
         <li className="usa-process-list__item">

@@ -38,6 +38,12 @@ describe("página de oportunidad: histórico y viabilidad", () => {
     expect(await screen.findByText("Texto previo")).toBeInTheDocument();
   });
 
+  it("indica que hay que pulsar el nombre del pliego cuando hay documentos", async () => {
+    backend({ "GET /opportunities/1/documents": [{ id: 5, filename: "pliego.pdf", page_count: 2 }] });
+    renderAt("/oportunidades/1", <Oportunidad />, "/oportunidades/:id");
+    expect(await screen.findByText(/Pulsa el nombre de un pliego/)).toBeInTheDocument();
+  });
+
   it("guarda el estado de la oferta", async () => {
     const { calls } = backend({ "PUT /opportunities/1/result": (b) => JSON.parse(b) });
     renderAt("/oportunidades/1", <Oportunidad />, "/oportunidades/:id");

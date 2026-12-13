@@ -44,6 +44,9 @@ export default function Oportunidad() {
       <ErrorBanner error={docs.error} />
       {docs.data && docs.data.length === 0 && <p className="muted">Todavía no hay documentos.</p>}
       {docs.data && docs.data.length > 0 && (
+        <p className="muted">Pulsa el nombre de un pliego para abrirlo y extraer sus requisitos, contrastarlos y proponer mejoras.</p>
+      )}
+      {docs.data && docs.data.length > 0 && (
         <ul className="list">
           {docs.data.map((d) => (
             <li key={d.id}>
