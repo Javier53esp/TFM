@@ -1,6 +1,8 @@
 # Propuesta de MVP – Plataforma inteligente para ofertas comerciales
 
-Borrador para revisar con Javier. Stack definitivo desde el principio (FastAPI, PostgreSQL + pgvector, React, JWT, Docker), añadiendo una pieza cada vez.
+> **Documento histórico.** Refleja el plan inicial del proyecto, tal como se planteó antes de construirlo. El estado actual (funciones, instalación y decisiones de diseño) está en el [README](../README.md) y en [arquitectura.md](arquitectura.md).
+
+Borrador inicial del plan. Stack definitivo desde el principio (FastAPI, PostgreSQL + pgvector, React, JWT, Docker), añadiendo una pieza cada vez.
 
 ## 1. Objetivo del MVP
 
